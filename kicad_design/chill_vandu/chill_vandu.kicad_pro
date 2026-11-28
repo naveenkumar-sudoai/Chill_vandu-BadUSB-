@@ -214,6 +214,10 @@
       ],
       "track_widths": [
         0.0,
+        0.0,
+        0.1,
+        0.125,
+        0.15,
         0.2,
         0.3,
         0.5
@@ -574,7 +578,7 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.01,
+        "clearance": 0.1,
         "name": "USB",
         "pcb_color": "rgb(255, 0, 242)",
         "priority": 1,
