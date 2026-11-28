@@ -9569,7 +9569,7 @@
 		)
 		(uuid "14530b1d-ac2f-454c-902d-0cd858b73890")
 	)
-	(label "VREG_INT"
+	(label "VREG_IN"
 		(at 396.24 22.86 90)
 		(effects
 			(font
