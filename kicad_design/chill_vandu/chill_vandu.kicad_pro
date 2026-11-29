@@ -86,11 +86,7 @@
           ""
         ],
         [
-          "malformed_courtyard|121350000|78160000|cb58ddfe-da64-40e3-b0a4-ae3ee8bcd2be|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "malformed_courtyard|121350000|85160000|cb58ddfe-da64-40e3-b0a4-ae3ee8bcd2be|00000000-0000-0000-0000-000000000000",
+          "malformed_courtyard|117850000|81660000|cb58ddfe-da64-40e3-b0a4-ae3ee8bcd2be|00000000-0000-0000-0000-000000000000",
           ""
         ]
       ],
@@ -179,7 +175,7 @@
         "min_track_width": 0.2,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
-        "solder_mask_to_copper_clearance": 0.0,
+        "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
