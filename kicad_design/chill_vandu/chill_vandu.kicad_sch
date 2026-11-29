@@ -5806,24 +5806,32 @@
 		(uuid "f631c64e-7544-42df-b740-61f5f4070e33")
 	)
 	(no_connect
-		(at 436.88 41.91)
-		(uuid "22814856-7249-4b38-a35c-0d161d4b3de8")
-	)
-	(no_connect
 		(at 92.71 138.43)
 		(uuid "300c2a41-d6b8-4f4a-a0ad-bb961a081555")
 	)
 	(no_connect
-		(at 436.88 110.49)
-		(uuid "39835504-4449-48de-aa3a-5d0109ca3861")
+		(at 436.88 41.91)
+		(uuid "3a2b3a82-66af-45f0-8a10-260e3f58f523")
 	)
 	(no_connect
 		(at 436.88 113.03)
 		(uuid "3a8a5775-ce46-456e-92c5-2f81c62cd8c8")
 	)
 	(no_connect
+		(at 436.88 49.53)
+		(uuid "4972d8f3-d10f-44b0-9c19-47014fb1155c")
+	)
+	(no_connect
+		(at 436.88 46.99)
+		(uuid "51a99659-b128-485d-92c4-109e360bae79")
+	)
+	(no_connect
 		(at 82.55 130.81)
 		(uuid "5b7eb1de-e913-45e7-bbfc-c2f940c6fee8")
+	)
+	(no_connect
+		(at 436.88 59.69)
+		(uuid "5cf054b9-274d-458a-b614-0a11ce8880a8")
 	)
 	(no_connect
 		(at 261.62 -46.99)
@@ -5834,28 +5842,24 @@
 		(uuid "63e03d08-0f36-4b59-a12e-3e19b82100ab")
 	)
 	(no_connect
+		(at 436.88 57.15)
+		(uuid "6dd7ed52-3215-4234-a28e-3e8a977ab3d7")
+	)
+	(no_connect
 		(at 436.88 97.79)
 		(uuid "70319529-26eb-4b57-9a85-b8efa245b41f")
 	)
 	(no_connect
-		(at 436.88 105.41)
-		(uuid "75a9c7c3-fd59-4292-93ad-2aa9946d81b1")
+		(at 436.88 44.45)
+		(uuid "75b40b19-4fe9-4550-87b8-89fd46715ac8")
 	)
 	(no_connect
 		(at 45.72 138.43)
 		(uuid "75fd9c0d-2bad-4663-9f0a-be152107a6fd")
 	)
 	(no_connect
-		(at 436.88 90.17)
-		(uuid "78e6b8c2-dd7c-4f48-8392-51862a5073ff")
-	)
-	(no_connect
 		(at 246.38 138.43)
 		(uuid "795827b7-f7d4-42f3-b5a5-b48db06c7d1f")
-	)
-	(no_connect
-		(at 436.88 44.45)
-		(uuid "81280383-14e6-4717-8426-957a8b4ffd52")
 	)
 	(no_connect
 		(at 436.88 100.33)
@@ -5870,20 +5874,16 @@
 		(uuid "a4013c5c-c300-4900-84d7-afcae5211994")
 	)
 	(no_connect
-		(at 436.88 87.63)
-		(uuid "a91f7dd8-eb01-4216-922f-eb7fc397c982")
-	)
-	(no_connect
 		(at 436.88 115.57)
 		(uuid "b2ae8bae-3156-4074-afd9-0e52be87904d")
 	)
 	(no_connect
-		(at 436.88 102.87)
-		(uuid "bcb53d47-8ec4-4168-91eb-5cc5e8c7419e")
-	)
-	(no_connect
 		(at 436.88 118.11)
 		(uuid "bd713e01-6dca-4151-9f25-659b7c05c36b")
+	)
+	(no_connect
+		(at 436.88 54.61)
+		(uuid "be6b9968-f2ce-4e04-b78e-dc2e5046da1b")
 	)
 	(no_connect
 		(at 45.72 130.81)
@@ -5906,12 +5906,12 @@
 		(uuid "d6d2bb7e-8436-41db-83a9-871c949b30d6")
 	)
 	(no_connect
-		(at 436.88 92.71)
-		(uuid "de913615-cb9d-4911-add2-54ac6f712fdd")
-	)
-	(no_connect
 		(at 187.96 138.43)
 		(uuid "f4e5ab61-7742-4a09-bdbe-2d4ecb81194b")
+	)
+	(no_connect
+		(at 436.88 52.07)
+		(uuid "fe0ea076-6b22-4f38-893a-53fcac319150")
 	)
 	(no_connect
 		(at 246.38 130.81)
@@ -5939,7 +5939,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 181.61) (xy 41.91 181.61)
+			(xy 41.91 181.61) (xy 45.72 181.61)
 		)
 		(stroke
 			(width 0)
@@ -6049,16 +6049,6 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 59.69) (xy 440.69 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b49a859-e5ba-4579-b2fa-0846e5f30079")
-	)
-	(wire
-		(pts
 			(xy 196.85 146.05) (xy 151.13 146.05)
 		)
 		(stroke
@@ -6069,7 +6059,7 @@
 	)
 	(wire
 		(pts
-			(xy 19.05 181.61) (xy 30.48 181.61)
+			(xy 22.86 181.61) (xy 34.29 181.61)
 		)
 		(stroke
 			(width 0)
@@ -6269,6 +6259,16 @@
 	)
 	(wire
 		(pts
+			(xy 436.88 87.63) (xy 441.96 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ff86845-c804-4301-90eb-b6bb36cd30c5")
+	)
+	(wire
+		(pts
 			(xy 251.46 -50.8) (xy 251.46 -52.07)
 		)
 		(stroke
@@ -6289,17 +6289,7 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 52.07) (xy 440.69 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23bcf688-eed3-40e8-aa6a-b8f2c245a96b")
-	)
-	(wire
-		(pts
-			(xy 38.1 190.5) (xy 41.91 190.5)
+			(xy 41.91 190.5) (xy 45.72 190.5)
 		)
 		(stroke
 			(width 0)
@@ -6319,7 +6309,7 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 190.5) (xy 55.88 190.5)
+			(xy 55.88 190.5) (xy 59.69 190.5)
 		)
 		(stroke
 			(width 0)
@@ -6446,6 +6436,16 @@
 			(type default)
 		)
 		(uuid "30cc0516-f6b9-4f08-aebb-6acefb5cebf4")
+	)
+	(wire
+		(pts
+			(xy 436.88 92.71) (xy 441.96 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3115e53a-c245-496e-92b5-e15b3544f75a")
 	)
 	(wire
 		(pts
@@ -6799,6 +6799,16 @@
 	)
 	(wire
 		(pts
+			(xy 436.88 105.41) (xy 441.96 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ddbc79c-a07b-45d4-86d4-e28d6bcc1ab0")
+	)
+	(wire
+		(pts
 			(xy 387.35 22.86) (xy 392.43 22.86)
 		)
 		(stroke
@@ -6939,16 +6949,6 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 57.15) (xy 440.69 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5df6d4d6-3d36-49d8-8160-0ea96a6e45d2")
-	)
-	(wire
-		(pts
 			(xy 179.07 72.39) (xy 151.13 72.39)
 		)
 		(stroke
@@ -6959,7 +6959,7 @@
 	)
 	(wire
 		(pts
-			(xy 19.05 190.5) (xy 30.48 190.5)
+			(xy 22.86 190.5) (xy 34.29 190.5)
 		)
 		(stroke
 			(width 0)
@@ -7036,16 +7036,6 @@
 			(type default)
 		)
 		(uuid "63f0fd7d-f66b-45ad-abad-56675cc6cc01")
-	)
-	(wire
-		(pts
-			(xy 436.88 46.99) (xy 440.69 46.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65928333-936e-4ef2-8341-46de02fa0ae3")
 	)
 	(wire
 		(pts
@@ -7359,6 +7349,16 @@
 	)
 	(wire
 		(pts
+			(xy 436.88 90.17) (xy 441.96 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "859985f1-c9bd-4320-91d4-dcf7d74c293c")
+	)
+	(wire
+		(pts
 			(xy 375.92 12.7) (xy 375.92 11.43)
 		)
 		(stroke
@@ -7536,16 +7536,6 @@
 			(type default)
 		)
 		(uuid "99f1db5c-a9dd-400f-adb7-51fbc7b4a515")
-	)
-	(wire
-		(pts
-			(xy 436.88 54.61) (xy 440.69 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a8daec8-862f-4d6b-be65-235c097e0d1c")
 	)
 	(wire
 		(pts
@@ -7819,7 +7809,7 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 175.26) (xy 55.88 175.26)
+			(xy 55.88 175.26) (xy 59.69 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8049,16 +8039,6 @@
 	)
 	(wire
 		(pts
-			(xy 436.88 49.53) (xy 440.69 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2f48f4d-0f26-406e-8545-da806e4a5a6c")
-	)
-	(wire
-		(pts
 			(xy 391.16 12.7) (xy 391.16 11.43)
 		)
 		(stroke
@@ -8096,6 +8076,16 @@
 			(type default)
 		)
 		(uuid "c63c6596-d45b-44a2-a249-541423d9c6eb")
+	)
+	(wire
+		(pts
+			(xy 436.88 102.87) (xy 441.96 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c701a718-daf1-4ce2-84df-b2c8ad80aecb")
 	)
 	(wire
 		(pts
@@ -8139,7 +8129,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 175.26) (xy 41.91 175.26)
+			(xy 41.91 175.26) (xy 45.72 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8169,7 +8159,7 @@
 	)
 	(wire
 		(pts
-			(xy 19.05 175.26) (xy 30.48 175.26)
+			(xy 22.86 175.26) (xy 34.29 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8189,7 +8179,7 @@
 	)
 	(wire
 		(pts
-			(xy 52.07 181.61) (xy 55.88 181.61)
+			(xy 55.88 181.61) (xy 59.69 181.61)
 		)
 		(stroke
 			(width 0)
@@ -8256,6 +8246,16 @@
 			(type default)
 		)
 		(uuid "d28aa7b0-d14c-41b9-b1ed-97fbbb58c9f6")
+	)
+	(wire
+		(pts
+			(xy 436.88 110.49) (xy 441.96 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3645aae-a7eb-46f9-af78-20f0b92623fd")
 	)
 	(wire
 		(pts
@@ -9524,7 +9524,7 @@
 		(uuid "07c0aeeb-e95b-487d-98f9-1fe71883e3b7")
 	)
 	(label "3V3"
-		(at 55.88 175.26 0)
+		(at 59.69 175.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9534,6 +9534,18 @@
 			(justify left bottom)
 		)
 		(uuid "09432f62-66f1-48a9-9e87-105bc95177e9")
+	)
+	(label "GPIO18"
+		(at 441.96 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0a040573-c2cf-4a90-a895-c4789556e5f0")
 	)
 	(label "SD_D0"
 		(at 394.97 165.1 270)
@@ -9635,8 +9647,8 @@
 		)
 		(uuid "20fbc369-b171-4169-b471-2f337b1b8eb8")
 	)
-	(label "GPIO6"
-		(at 19.05 190.5 0)
+	(label "GPIO19"
+		(at 441.96 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9645,7 +9657,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2314db37-9926-4e26-8e4c-f42fe94cf038")
+		(uuid "2179eaa7-f994-4da9-ba74-308b4e544b4d")
 	)
 	(label "SDA"
 		(at 441.96 82.55 0)
@@ -9733,7 +9745,7 @@
 		)
 		(uuid "42c853b9-7b12-4126-a7f8-0ce5e4e236f1")
 	)
-	(label "GPIO2"
+	(label "GPIO18"
 		(at 172.72 138.43 180)
 		(effects
 			(font
@@ -9755,7 +9767,7 @@
 		)
 		(uuid "4ba9a221-c447-4998-9acf-717ab3d531a6")
 	)
-	(label "GPIO3"
+	(label "GPIO19"
 		(at 232.41 138.43 180)
 		(effects
 			(font
@@ -9790,18 +9802,6 @@
 			(justify right bottom)
 		)
 		(uuid "5307f637-47ea-4d89-9132-7a1a5b8e4aa1")
-	)
-	(label "GPIO7"
-		(at 440.69 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "5328bff6-a0d3-4b7b-9cf6-1cf17b8d72f3")
 	)
 	(label "IOVDD5"
 		(at 190.5 81.28 180)
@@ -9852,7 +9852,7 @@
 		(uuid "5c28e951-703d-4d64-8810-bd2bcede36b5")
 	)
 	(label "3V3"
-		(at 55.88 190.5 0)
+		(at 59.69 190.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9886,6 +9886,18 @@
 			(justify right bottom)
 		)
 		(uuid "61843104-568c-43b4-a11c-ac7efc61aea7")
+	)
+	(label "GPIO24"
+		(at 22.86 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "6412389c-511c-4c7d-8e48-b69358ee4a45")
 	)
 	(label "3V3"
 		(at 381 170.18 90)
@@ -9922,18 +9934,6 @@
 			(justify right bottom)
 		)
 		(uuid "6a377f17-4cb3-47af-a6b5-ed93b333fc20")
-	)
-	(label "GPIO7"
-		(at 19.05 181.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "6ac6abb2-534a-419b-9613-f17b9d7c9fd9")
 	)
 	(label "IOVDD3"
 		(at 406.4 22.86 90)
@@ -9981,18 +9981,6 @@
 		)
 		(uuid "6eaf51c0-abff-434e-9b40-2d1eebc60ca3")
 	)
-	(label "GPIO4"
-		(at 440.69 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "6fc5839a-fd97-42b1-a216-e28f8399315e")
-	)
 	(label "SCL"
 		(at 441.96 85.09 0)
 		(effects
@@ -10005,7 +9993,7 @@
 		)
 		(uuid "783afa97-524a-4a5b-83ea-6911e3c2e62b")
 	)
-	(label "GPIO4"
+	(label "GPIO20"
 		(at 128.27 138.43 180)
 		(effects
 			(font
@@ -10041,6 +10029,18 @@
 		)
 		(uuid "7e711bbe-1180-4ebc-b43e-ac7a0d39b449")
 	)
+	(label "GPIO26"
+		(at 22.86 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "7f126f23-2e56-4488-a865-6cf1335845a4")
+	)
 	(label "RP_USB_DP"
 		(at 196.85 31.75 0)
 		(effects
@@ -10066,7 +10066,7 @@
 		(uuid "82c97351-742e-4d99-a407-e91e8b20a692")
 	)
 	(label "3V3"
-		(at 55.88 181.61 0)
+		(at 59.69 181.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10233,6 +10233,18 @@
 		)
 		(uuid "a628a44e-f541-4fef-83c2-b23ec5756f9c")
 	)
+	(label "GPIO24"
+		(at 441.96 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "a73b61d4-7ca9-4f8d-9c36-cb27724503ff")
+	)
 	(label "SD_D1"
 		(at 402.59 165.1 270)
 		(effects
@@ -10255,6 +10267,18 @@
 		)
 		(uuid "a99fefbb-0066-4125-804e-e3e3b3dc34bb")
 	)
+	(label "GPIO25"
+		(at 22.86 181.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "b04d35a1-321d-4fc9-a47b-e8aa4e292276")
+	)
 	(label "QSPI_SD3"
 		(at 369.57 54.61 180)
 		(effects
@@ -10264,6 +10288,18 @@
 			(justify right bottom)
 		)
 		(uuid "b38d1481-5b93-45d3-9def-20d5dc6e0336")
+	)
+	(label "GPIO25"
+		(at 441.96 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3cc0e56-c1dd-4551-816e-a96e34e49a81")
 	)
 	(label "QSPI_SD2"
 		(at 369.57 52.07 180)
@@ -10345,18 +10381,6 @@
 		)
 		(uuid "c771c723-4b38-434e-a9ee-491858afb546")
 	)
-	(label "GPIO5"
-		(at 440.69 54.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca359421-3003-467e-82fa-b4371e085bbe")
-	)
 	(label "QSPI_SS"
 		(at 29.21 130.81 180)
 		(effects
@@ -10415,18 +10439,6 @@
 		)
 		(uuid "d54a8cdf-21c1-4aaf-bb72-1d5b7cbb214c")
 	)
-	(label "GPIO3"
-		(at 440.69 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "d8333d7a-8b3a-4eff-a044-0d89be4c9e7c")
-	)
 	(label "SD_D1"
 		(at 441.96 74.93 0)
 		(effects
@@ -10438,30 +10450,6 @@
 			(justify left bottom)
 		)
 		(uuid "dc061b26-fee4-4e8f-bc13-fa321e09e071")
-	)
-	(label "GPIO2"
-		(at 440.69 46.99 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc6ce96d-7c86-4dcf-a7fb-fa74e935920e")
-	)
-	(label "GPIO5"
-		(at 19.05 175.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "dff4df63-7a99-4234-8d64-5a022286d8ec")
 	)
 	(label "SDA"
 		(at 307.34 160.02 180)
@@ -10499,6 +10487,18 @@
 		)
 		(uuid "e3b627f2-3f46-4157-84a6-23126aa1ca4c")
 	)
+	(label "GPIO26"
+		(at 441.96 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e705e34f-9ed7-4f7e-964a-22c6ddec0f7e")
+	)
 	(label "IOVDD5"
 		(at 411.48 22.86 90)
 		(effects
@@ -10522,18 +10522,6 @@
 			(justify left bottom)
 		)
 		(uuid "e7e75b14-e942-4ab0-a967-bab0986d0277")
-	)
-	(label "GPIO6"
-		(at 440.69 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(thickness 0.254)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ebdbaf10-a5d1-4413-9cf2-7fab00619a87")
 	)
 	(label "IOVDD3"
 		(at 162.56 81.28 180)
@@ -10602,6 +10590,18 @@
 			(justify left bottom)
 		)
 		(uuid "fbea8639-6061-456b-a0e3-d8e2d529a74c")
+	)
+	(label "GPIO20"
+		(at 441.96 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fefca7a6-406e-4dd9-9c1f-72af7bc029c4")
 	)
 	(label "VBUS"
 		(at 259.08 -26.67 180)
@@ -11783,7 +11783,7 @@
 	)
 	(symbol
 		(lib_id "LED_Green:0805G")
-		(at 46.99 189.23 0)
+		(at 50.8 189.23 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11793,7 +11793,7 @@
 		(dnp no)
 		(uuid "259f23eb-387d-49da-99e8-fa35d8a5901a")
 		(property "Reference" "LEDGREEN1"
-			(at 46.99 194.056 0)
+			(at 50.8 194.056 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11803,7 +11803,7 @@
 			)
 		)
 		(property "Value" "0805G"
-			(at 49.022 187.706 0)
+			(at 52.832 187.706 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11813,7 +11813,7 @@
 			)
 		)
 		(property "Footprint" "Footprints:LED0805-R-RD"
-			(at 46.99 198.12 0)
+			(at 50.8 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11824,7 +11824,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Green-0805-Highlighted_C2297.html"
-			(at 46.99 200.66 0)
+			(at 50.8 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11835,7 +11835,7 @@
 			)
 		)
 		(property "Description" "0805"
-			(at 46.99 189.23 0)
+			(at 50.8 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11846,7 +11846,7 @@
 			)
 		)
 		(property "Manufacturer" "KENTO"
-			(at 46.99 203.2 0)
+			(at 50.8 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11857,7 +11857,7 @@
 			)
 		)
 		(property "MPN" "KT-0805G"
-			(at 46.99 205.74 0)
+			(at 50.8 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11868,7 +11868,7 @@
 			)
 		)
 		(property "LCSC Part" "C2297"
-			(at 46.99 208.28 0)
+			(at 50.8 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15170,7 +15170,7 @@
 	)
 	(symbol
 		(lib_id "LED_Red:KT-0603R")
-		(at 46.99 173.99 0)
+		(at 50.8 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15180,7 +15180,7 @@
 		(dnp no)
 		(uuid "6ee16305-3c73-472b-bcc1-51e498c41613")
 		(property "Reference" "LEDRED1"
-			(at 45.212 168.402 0)
+			(at 49.022 168.402 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15190,7 +15190,7 @@
 			)
 		)
 		(property "Value" "KT-0603R"
-			(at 51.054 171.45 0)
+			(at 54.864 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15200,7 +15200,7 @@
 			)
 		)
 		(property "Footprint" "Footprints:LED-SMD_L1.6-W0.8-R-RD"
-			(at 46.99 182.88 0)
+			(at 50.8 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15211,7 +15211,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html"
-			(at 46.99 185.42 0)
+			(at 50.8 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15222,7 +15222,7 @@
 			)
 		)
 		(property "Description" "0603"
-			(at 46.99 173.99 0)
+			(at 50.8 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15233,7 +15233,7 @@
 			)
 		)
 		(property "Manufacturer" "KENTO"
-			(at 46.99 187.96 0)
+			(at 50.8 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15244,7 +15244,7 @@
 			)
 		)
 		(property "MPN" "KT-0603R"
-			(at 46.99 190.5 0)
+			(at 50.8 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15255,7 +15255,7 @@
 			)
 		)
 		(property "LCSC Part" "C2286"
-			(at 46.99 193.04 0)
+			(at 50.8 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15282,7 +15282,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 34.29 190.5 90)
+		(at 38.1 190.5 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15292,7 +15292,7 @@
 		(dnp no)
 		(uuid "70d6262d-0859-4612-88bb-e40758d4e5f9")
 		(property "Reference" "R5"
-			(at 34.29 187.452 90)
+			(at 38.1 187.452 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15302,7 +15302,7 @@
 			)
 		)
 		(property "Value" "100Ω"
-			(at 34.29 190.5 90)
+			(at 38.1 190.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15312,7 +15312,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 34.29 192.278 90)
+			(at 38.1 192.278 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15323,7 +15323,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 190.5 0)
+			(at 38.1 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15334,7 +15334,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 34.29 190.5 0)
+			(at 38.1 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16024,7 +16024,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 34.29 175.26 90)
+		(at 38.1 175.26 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16034,7 +16034,7 @@
 		(dnp no)
 		(uuid "8a4eaf06-cfac-4b1e-ad4a-dce3a8d4bd94")
 		(property "Reference" "R3"
-			(at 34.29 172.212 90)
+			(at 38.1 172.212 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16044,7 +16044,7 @@
 			)
 		)
 		(property "Value" "330Ω"
-			(at 34.29 175.26 90)
+			(at 38.1 175.26 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16054,7 +16054,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 34.29 177.038 90)
+			(at 38.1 177.038 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16065,7 +16065,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 175.26 0)
+			(at 38.1 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16076,7 +16076,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 34.29 175.26 0)
+			(at 38.1 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17569,7 +17569,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 34.29 181.61 90)
+		(at 38.1 181.61 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17579,7 +17579,7 @@
 		(dnp no)
 		(uuid "d556cd2a-3bf2-460f-a82a-2a0f72d0876d")
 		(property "Reference" "R4"
-			(at 34.29 178.562 90)
+			(at 38.1 178.562 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17589,7 +17589,7 @@
 			)
 		)
 		(property "Value" "100Ω"
-			(at 34.29 181.61 90)
+			(at 38.1 181.61 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17599,7 +17599,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 34.29 183.388 90)
+			(at 38.1 183.388 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17610,7 +17610,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 181.61 0)
+			(at 38.1 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17621,7 +17621,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 34.29 181.61 0)
+			(at 38.1 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17729,7 +17729,7 @@
 	)
 	(symbol
 		(lib_id "LED_Blue:Bluelight0603")
-		(at 46.99 180.34 0)
+		(at 50.8 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17739,7 +17739,7 @@
 		(dnp no)
 		(uuid "dc1403f0-e62b-4669-a953-95f4c1e14bbb")
 		(property "Reference" "LEDBLUE1"
-			(at 50.292 178.054 0)
+			(at 54.102 178.054 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17749,7 +17749,7 @@
 			)
 		)
 		(property "Value" "Blue light 0603"
-			(at 46.482 184.912 0)
+			(at 50.292 184.912 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17759,7 +17759,7 @@
 			)
 		)
 		(property "Footprint" "Footprints:LED0603-RD"
-			(at 46.99 189.23 0)
+			(at 50.8 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17770,7 +17770,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Blue-light-0603_C2288.html"
-			(at 46.99 191.77 0)
+			(at 50.8 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17781,7 +17781,7 @@
 			)
 		)
 		(property "Description" "0603"
-			(at 46.99 180.34 0)
+			(at 50.8 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17792,7 +17792,7 @@
 			)
 		)
 		(property "Manufacturer" "KENTO"
-			(at 46.99 194.31 0)
+			(at 50.8 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17803,7 +17803,7 @@
 			)
 		)
 		(property "MPN" "Blue light 0603"
-			(at 46.99 196.85 0)
+			(at 50.8 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17814,7 +17814,7 @@
 			)
 		)
 		(property "LCSC Part" "C2288"
-			(at 46.99 199.39 0)
+			(at 50.8 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
