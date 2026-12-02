@@ -1,3 +1,7 @@
+<!-- boardrepo-badge:v1 -->
+[![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/9800ce51-c66c-4f14-ac92-de0277003300?ref=github-readme)
+<!-- /boardrepo-badge:v1 -->
+
 # RP2040 Custom USB Interface Board (Chill Vandu)
 
 A custom, ultra-compact RP2040-based USB interface board designed in KiCad. This board is tailored for JLCPCB SMT assembly and features USB-C, a microSD card slot (4-bit SDIO), 3 mode buttons, 3 status LEDs, and 16 MB QSPI flash.
