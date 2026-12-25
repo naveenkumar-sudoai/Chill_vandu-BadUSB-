@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "board": "chill_vandu.kicad_pcb",
+  "output_dir": "thermal_sim",
+  "case": "baseline",
+  "materials": {
+    "copper_k": 398,
+    "dielectric_k": {
+      "dielectric 1": 0.3
+    },
+    "via_plating": 0.025,
+    "via_fill_k": 0,
+    "finish": "hasl",
+    "mask_k": 0.25
+  },
+  "geometry": {
+    "copper_source": "kicad",
+    "nets": {
+      "mode": "all"
+    },
+    "include_tracks": true,
+    "include_zones": true,
+    "include_vias": true,
+    "custom_pads": true,
+    "region": null,
+    "solder_mask": "board",
+    "layer_thickness": {}
+  },
+  "body_outline": "fab",
+  "sources": [],
+  "boundaries": [
+    {
+      "name": "Cold plate under the board",
+      "type": "fixed",
+      "T": 25,
+      "surfaces": [
+        "bottom_cu",
+        "bottom_bare"
+      ]
+    }
+  ],
+  "ambient_C": 25,
+  "solver": {
+    "linear_tolerance": "auto"
+  },
+  "mesh": {
+    "fine": 0.1,
+    "copper": 0.5,
+    "max": 2.1,
+    "copper_far": 0.53,
+    "grade_mm": [
+      3,
+      15
+    ],
+    "per_part": true
+  }
+}
