@@ -1,0 +1,20 @@
+# Build output
+/build/
+/build-host-tests/
+/cmake-build-*/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.dis
+*.map
+*.su
+
+# Project-local SDK/tooling downloads (not part of the repository)
+/.deps/
+/.venv/
+
+# Editor/OS noise
+.DS_Store
+*.swp
+*~
