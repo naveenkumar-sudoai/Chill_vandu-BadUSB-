@@ -1,0 +1,41 @@
+/*
+ * HID-only TinyUSB configuration for the disposable autoplay test image.
+ * The production firmware uses usb/tusb_config.h instead.
+ */
+
+#ifndef CHILL_VANDU_AUTOPLAY_TUSB_CONFIG_H
+#define CHILL_VANDU_AUTOPLAY_TUSB_CONFIG_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef CFG_TUSB_MCU
+#error "CFG_TUSB_MCU must be supplied by the Pico SDK TinyUSB integration"
+#endif
+
+#ifndef CFG_TUSB_OS
+#define CFG_TUSB_OS OPT_OS_PICO
+#endif
+
+#define CFG_TUSB_DEBUG 0
+#define CFG_TUD_ENABLED 1
+#define CFG_TUD_MAX_SPEED OPT_MODE_DEFAULT_SPEED
+
+#define CFG_TUD_CDC 0
+#define CFG_TUD_MSC 0
+#define CFG_TUD_HID 1
+#define CFG_TUD_MIDI 0
+#define CFG_TUD_VENDOR 0
+
+#ifndef CFG_TUD_ENDPOINT0_SIZE
+#define CFG_TUD_ENDPOINT0_SIZE 64
+#endif
+
+#define CFG_TUD_HID_EP_BUFSIZE 16
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
