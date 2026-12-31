@@ -52,15 +52,6 @@ static const char s_browser_command[] =
     "xdg-open https://www.youtube.com/shorts/HPjGaGlF5XY";
 
 static const hid_step_t s_steps[] = {
-    // Ensure no GNOME overview/dialog intercepts the launcher.
-    {
-        .type = HID_STEP_KEY,
-        .keycode = HID_KEY_ESCAPE,
-    },
-    {
-        .type = HID_STEP_WAIT,
-        .wait_ms = 300,
-    },
     // GNOME "Run a Command" dialog (Alt+F2).
     {
         .type = HID_STEP_KEY,
