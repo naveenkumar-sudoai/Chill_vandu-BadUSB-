@@ -1,7 +1,7 @@
 # Disposable HID autoplay test image
 
-This is **not** the production firmware.  It is a separate HID keyboard +
-relative-mouse bench image for an authorized Fedora GNOME machine.
+This is **not** the production firmware.  It is a separate HID-keyboard-only
+bench image for an authorized Fedora GNOME machine.
 
 On every USB enumeration it waits for the HID endpoints, then types:
 
@@ -10,13 +10,12 @@ On every USB enumeration it waits for the HID endpoints, then types:
 
 That opens the URL in the default browser.  No terminal or mpv is involved.
 
-After a 4 s browser settle delay it then:
+After a 2 s browser settle delay it then:
 
-3. Homes the mouse to the top-left corner.
-4. Walks the pointer to the center of the 1920x1080 desktop: (960, 540).
-5. Sends a small mouse-wheel-down tick every 200 ms, slowly scrolling the page.
+3. Sends Down-arrow keys slowly (one every 100 ms), scrolling the page down.
 
-There is no click and no Escape key in this test image.
+There is no mouse interface, no pointer movement, no click and no Escape key
+in this test image.
 
 Green LED = USB mounted and waiting.  Red LED = typing the sequence.  After
 completion, blue LED = success and red LED = typing failed.
@@ -26,7 +25,6 @@ Requirements on the test host:
 * Fedora GNOME with `xdg-open` installed (`/usr/bin/xdg-open`)
 * A configured default browser
 * US keyboard layout
-* A 1920x1080 desktop (the center/screen constants are in `autoplay.c`)
 * An authorized test machine; the image auto-types as soon as it enumerates
 
 The production firmware in `Firmwere/` still cold-boots to Safe Idle and

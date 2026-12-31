@@ -10,7 +10,7 @@
  * reuse the production device's cached configuration.
  */
 #define AUTOPLAY_USB_VID 0x1209
-#define AUTOPLAY_USB_PID 0x5A11
+#define AUTOPLAY_USB_PID 0x5A12
 
 tusb_desc_device_t const desc_device = {
     .bLength = sizeof(tusb_desc_device_t),
@@ -34,31 +34,25 @@ uint8_t const *tud_descriptor_device_cb(void) {
 }
 
 uint8_t const desc_hid_report_keyboard[] = {TUD_HID_REPORT_DESC_KEYBOARD()};
-uint8_t const desc_hid_report_mouse[] = {TUD_HID_REPORT_DESC_MOUSE()};
 
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance) {
-    return (instance == 0) ? desc_hid_report_keyboard : desc_hid_report_mouse;
+    (void)instance;
+    return desc_hid_report_keyboard;
 }
 
 enum {
     ITF_NUM_HID_KEYBOARD = 0,
-    ITF_NUM_HID_MOUSE,
     ITF_NUM_TOTAL,
 };
 
 #define EPNUM_HID_KEYBOARD 0x81
-#define EPNUM_HID_MOUSE    0x82
-#define CONFIG_TOTAL_LEN \
-    (TUD_CONFIG_DESC_LEN + TUD_HID_DESC_LEN + TUD_HID_DESC_LEN)
+#define CONFIG_TOTAL_LEN (TUD_CONFIG_DESC_LEN + TUD_HID_DESC_LEN)
 
 static uint8_t const desc_configuration[] = {
     TUD_CONFIG_DESCRIPTOR(1, ITF_NUM_TOTAL, 0, CONFIG_TOTAL_LEN, 0, 100),
     TUD_HID_DESCRIPTOR(ITF_NUM_HID_KEYBOARD, 0, HID_ITF_PROTOCOL_KEYBOARD,
                        sizeof(desc_hid_report_keyboard),
                        EPNUM_HID_KEYBOARD,
-                       CFG_TUD_HID_EP_BUFSIZE, 1),
-    TUD_HID_DESCRIPTOR(ITF_NUM_HID_MOUSE, 0, HID_ITF_PROTOCOL_MOUSE,
-                       sizeof(desc_hid_report_mouse), EPNUM_HID_MOUSE,
                        CFG_TUD_HID_EP_BUFSIZE, 1),
 };
 
@@ -82,7 +76,7 @@ static const char *string_for_index(uint8_t index) {
         case STRING_MANUFACTURER:
             return "Chill Vandu";
         case STRING_PRODUCT:
-            return "Chill Vandu HID Autoplay Test";
+            return "Chill Vandu Web Scroll Test";
         case STRING_SERIAL:
             if (s_serial[0] == '\0') {
                 pico_get_unique_board_id_string(s_serial, sizeof(s_serial));

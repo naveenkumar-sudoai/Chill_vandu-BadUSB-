@@ -3,13 +3,12 @@
  *
  * When plugged into an authorized Fedora GNOME desktop this image:
  *   1. waits for the HID keyboard to enumerate,
- *   2. opens https://navelect.cv/ in the default browser through GNOME's
- *      Alt+F2 dialog using xdg-open,
- *   3. waits for the page, homes the relative mouse to the top-left corner,
- *      moves it over the browser, and slowly scrolls down with the wheel.
+ *   2. opens https://navelect.cv/ through GNOME's Alt+F2 dialog,
+ *   3. waits 2 s,
+ *   4. slowly scrolls down using Down-arrow keys.
  *
- * It auto-types on every USB enumeration.  The production firmware remains
- * Safe Idle on cold boot and never does this.
+ * It is keyboard-only: no mouse interface, no pointer movement, no click and
+ * no Escape key.  The production firmware remains Safe Idle on cold boot.
  */
 
 #include <stdbool.h>
@@ -26,26 +25,12 @@
 
 #define AUTOPLAY_MOUNT_SETTLE_MS 2000u
 #define AUTOPLAY_KEY_DELAY_MS 15u
-#define AUTOPLAY_BROWSER_SETTLE_MS 4000u
-
-/*
- * Fedora GNOME desktop used for this bench test is 1920x1080.
- * Mouse reports are relative, so the test first slams the pointer into the
- * top-left corner, then walks slowly to (960, 540).  Update these constants
- * if the test desktop resolution changes.
- */
-#define AUTOPLAY_SCREEN_WIDTH 1920u
-#define AUTOPLAY_SCREEN_HEIGHT 1080u
-#define AUTOPLAY_HOME_REPORTS 30u
-#define AUTOPLAY_MOUSE_HOME_STEP_MS 1u
-#define AUTOPLAY_MOUSE_MOVE_STEP_MS 4u
-#define AUTOPLAY_MOUSE_SETTLE_MS 250u
-#define AUTOPLAY_SCROLL_INTERVAL_MS 200u
+#define AUTOPLAY_SCROLL_WAIT_MS 100u
 
 static const char s_browser_command[] =
     "xdg-open https://navelect.cv/";
 
-static const hid_step_t s_steps[] = {
+static const hid_step_t s_open_steps[] = {
     // GNOME "Run a Command" dialog (Alt+F2).
     {
         .type = HID_STEP_KEY,
@@ -64,27 +49,30 @@ static const hid_step_t s_steps[] = {
         .type = HID_STEP_KEY,
         .keycode = HID_KEY_ENTER,
     },
+    // Give the browser time to open and load the page.
     {
         .type = HID_STEP_WAIT,
-        .wait_ms = 1500,
+        .wait_ms = 2000,
+    },
+};
+
+static const hid_step_t s_scroll_steps[] = {
+    {
+        .type = HID_STEP_KEY,
+        .keycode = HID_KEY_ARROW_DOWN,
+    },
+    {
+        .type = HID_STEP_WAIT,
+        .wait_ms = AUTOPLAY_SCROLL_WAIT_MS,
     },
 };
 
 typedef enum {
     TEST_WAIT_USB = 0,
-    TEST_KEYBOARD,
-    TEST_BROWSER_WAIT,
-    TEST_MOUSE,
-    TEST_DONE,
+    TEST_OPENING,
+    TEST_SCROLLING,
+    TEST_FAILED,
 } test_phase_t;
-
-typedef enum {
-    MOUSE_HOME = 0,
-    MOUSE_HOME_SETTLE,
-    MOUSE_CENTER_DIAGONAL,
-    MOUSE_CENTER_X,
-    MOUSE_SCROLL,
-} mouse_phase_t;
 
 static void set_led(uint gpio, bool on) {
     // Status LEDs are active-low.
@@ -95,92 +83,6 @@ static void all_leds_off(void) {
     set_led(BOARD_LED_RED_GPIO, false);
     set_led(BOARD_LED_BLUE_GPIO, false);
     set_led(BOARD_LED_GREEN_GPIO, false);
-}
-
-static bool mouse_send(uint8_t buttons, int8_t dx, int8_t dy) {
-    // HID instance 1 is the mouse interface in usb_descriptors.c.
-    if (!tud_hid_n_ready(1)) {
-        return false;
-    }
-    return tud_hid_n_mouse_report(1, 0, buttons, dx, dy, 0, 0);
-}
-
-static mouse_phase_t s_mouse_phase;
-static uint32_t s_mouse_next_ms;
-static uint32_t s_mouse_steps;
-
-static void mouse_start(uint32_t now_ms) {
-    s_mouse_phase = MOUSE_HOME;
-    s_mouse_steps = 0;
-    s_mouse_next_ms = now_ms;
-}
-
-static bool mouse_scroll(int8_t wheel) {
-    if (!tud_hid_n_ready(1)) {
-        return false;
-    }
-    return tud_hid_n_mouse_report(1, 0, 0, 0, 0, wheel, 0);
-}
-
-static void mouse_task(uint32_t now_ms) {
-    if ((int32_t)(now_ms - s_mouse_next_ms) < 0) {
-        return;
-    }
-
-    switch (s_mouse_phase) {
-        case MOUSE_HOME:
-            if (mouse_send(0, -127, -127)) {
-                ++s_mouse_steps;
-                s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_HOME_STEP_MS;
-                if (s_mouse_steps >= AUTOPLAY_HOME_REPORTS) {
-                    s_mouse_phase = MOUSE_HOME_SETTLE;
-                    s_mouse_steps = 0;
-                    s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_SETTLE_MS;
-                }
-            }
-            break;
-
-        case MOUSE_HOME_SETTLE:
-            s_mouse_phase = MOUSE_CENTER_DIAGONAL;
-            s_mouse_steps = 0;
-            s_mouse_next_ms = now_ms;
-            break;
-
-        case MOUSE_CENTER_DIAGONAL:
-            if (mouse_send(0, 1, 1)) {
-                ++s_mouse_steps;
-                s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_MOVE_STEP_MS;
-                if (s_mouse_steps >= AUTOPLAY_SCREEN_HEIGHT / 2u) {
-                    s_mouse_phase = MOUSE_CENTER_X;
-                    s_mouse_steps = 0;
-                }
-            }
-            break;
-
-        case MOUSE_CENTER_X:
-            if (mouse_send(0, 1, 0)) {
-                ++s_mouse_steps;
-                s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_MOVE_STEP_MS;
-                const uint32_t x_steps =
-                    AUTOPLAY_SCREEN_WIDTH / 2u - AUTOPLAY_SCREEN_HEIGHT / 2u;
-                if (s_mouse_steps >= x_steps) {
-                    s_mouse_phase = MOUSE_SCROLL;
-                    s_mouse_steps = 0;
-                    s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_SETTLE_MS;
-                }
-            }
-            break;
-
-        case MOUSE_SCROLL:
-            // Small wheel-down ticks keep the scroll slow and continuous.
-            if (mouse_scroll(-1)) {
-                s_mouse_next_ms = now_ms + AUTOPLAY_SCROLL_INTERVAL_MS;
-            }
-            break;
-
-        default:
-            break;
-    }
 }
 
 int main(void) {
@@ -202,7 +104,6 @@ int main(void) {
     test_phase_t phase = TEST_WAIT_USB;
     bool mounted = false;
     uint32_t phase_ms = 0;
-    bool failed = false;
 
     for (;;) {
         tud_task();
@@ -219,10 +120,11 @@ int main(void) {
                                AUTOPLAY_MOUNT_SETTLE_MS) {
                         set_led(BOARD_LED_GREEN_GPIO, false);
                         set_led(BOARD_LED_RED_GPIO, true);
-                        hid_player_start(&player, s_steps,
-                                         sizeof(s_steps) / sizeof(s_steps[0]),
+                        hid_player_start(&player, s_open_steps,
+                                         sizeof(s_open_steps) /
+                                             sizeof(s_open_steps[0]),
                                          AUTOPLAY_KEY_DELAY_MS);
-                        phase = TEST_KEYBOARD;
+                        phase = TEST_OPENING;
                     }
                 } else if (mounted) {
                     mounted = false;
@@ -230,39 +132,34 @@ int main(void) {
                 }
                 break;
 
-            case TEST_KEYBOARD:
+            case TEST_OPENING:
                 if (hid_player_task(&player, now_ms)) {
+                    set_led(BOARD_LED_RED_GPIO, false);
                     if (player.failed) {
-                        failed = true;
-                        phase = TEST_DONE;
+                        set_led(BOARD_LED_RED_GPIO, true);
+                        phase = TEST_FAILED;
                     } else {
-                        set_led(BOARD_LED_RED_GPIO, false);
                         set_led(BOARD_LED_BLUE_GPIO, true);
-                        phase_ms = now_ms;
-                        phase = TEST_BROWSER_WAIT;
+                        hid_player_start(&player, s_scroll_steps,
+                                         sizeof(s_scroll_steps) /
+                                             sizeof(s_scroll_steps[0]),
+                                         AUTOPLAY_KEY_DELAY_MS);
+                        phase = TEST_SCROLLING;
                     }
                 }
                 break;
 
-            case TEST_BROWSER_WAIT:
-                if ((now_ms - phase_ms) >= AUTOPLAY_BROWSER_SETTLE_MS) {
-                    mouse_start(now_ms);
-                    phase = TEST_MOUSE;
+            case TEST_SCROLLING:
+                if (hid_player_task(&player, now_ms)) {
+                    // Keep sending slow Down-arrow steps forever.
+                    hid_player_start(&player, s_scroll_steps,
+                                     sizeof(s_scroll_steps) /
+                                         sizeof(s_scroll_steps[0]),
+                                     AUTOPLAY_KEY_DELAY_MS);
                 }
                 break;
 
-            case TEST_MOUSE:
-                mouse_task(now_ms);
-                break;
-
-            case TEST_DONE:
-                if (failed) {
-                    set_led(BOARD_LED_RED_GPIO, true);
-                    set_led(BOARD_LED_BLUE_GPIO, false);
-                } else {
-                    set_led(BOARD_LED_RED_GPIO, false);
-                    set_led(BOARD_LED_BLUE_GPIO, true);
-                }
+            case TEST_FAILED:
                 break;
         }
 
