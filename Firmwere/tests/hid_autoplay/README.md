@@ -6,16 +6,17 @@ image for an authorized Fedora GNOME machine.
 On every USB enumeration it waits for the HID endpoint, then types:
 
 1. `Alt+F2`
-2. `ptyxis` + Enter (opens the GNOME terminal)
-3. `mpv --no-resume-playback https://www.youtube.com/shorts/HPjGaGlF5XY` + Enter
+2. `xdg-open https://www.youtube.com/shorts/HPjGaGlF5XY` + Enter
+
+That opens the URL in the default browser.  No terminal or mpv is involved.
 
 Green LED = USB mounted and waiting.  Red LED = typing the sequence.  After
 completion, blue LED = success and red LED = typing failed.
 
 Requirements on the test host:
 
-* Fedora GNOME with `ptyxis` installed (`/usr/bin/ptyxis`)
-* `mpv` and `yt-dlp` installed (`/usr/bin/mpv`, `/usr/bin/yt-dlp`)
+* Fedora GNOME with `xdg-open` installed (`/usr/bin/xdg-open`)
+* A configured default browser
 * US keyboard layout
 * An authorized test machine; the image auto-types as soon as it enumerates
 

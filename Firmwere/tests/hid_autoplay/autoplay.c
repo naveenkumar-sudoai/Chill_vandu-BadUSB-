@@ -3,8 +3,8 @@
  *
  * When plugged into an authorized Fedora GNOME desktop this image:
  *   1. waits for the HID keyboard to enumerate,
- *   2. opens the default terminal (ptyxis) through GNOME's Alt+F2 dialog,
- *   3. runs mpv on the configured YouTube Shorts URL.
+ *   2. opens the URL in the default browser through GNOME's Alt+F2 dialog
+ *      using xdg-open.
  *
  * It auto-types on every USB enumeration.  The production firmware remains
  * Safe Idle on cold boot and never does this.
@@ -25,9 +25,8 @@
 #define AUTOPLAY_MOUNT_SETTLE_MS 2000u
 #define AUTOPLAY_KEY_DELAY_MS 15u
 
-static const char s_media_command[] =
-    "mpv --no-resume-playback "
-    "https://www.youtube.com/shorts/HPjGaGlF5XY";
+static const char s_browser_command[] =
+    "xdg-open https://www.youtube.com/shorts/HPjGaGlF5XY";
 
 static const hid_step_t s_steps[] = {
     // Ensure no GNOME overview/dialog intercepts the launcher.
@@ -51,20 +50,7 @@ static const hid_step_t s_steps[] = {
     },
     {
         .type = HID_STEP_TEXT,
-        .text = "ptyxis",
-    },
-    {
-        .type = HID_STEP_KEY,
-        .keycode = HID_KEY_ENTER,
-    },
-    {
-        .type = HID_STEP_WAIT,
-        .wait_ms = 3500,
-    },
-    // Terminal is open and focused: start mpv with the Shorts URL.
-    {
-        .type = HID_STEP_TEXT,
-        .text = s_media_command,
+        .text = s_browser_command,
     },
     {
         .type = HID_STEP_KEY,
