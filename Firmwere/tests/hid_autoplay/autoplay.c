@@ -3,10 +3,10 @@
  *
  * When plugged into an authorized Fedora GNOME desktop this image:
  *   1. waits for the HID keyboard to enumerate,
- *   2. opens the URL in the default browser through GNOME's Alt+F2 dialog
- *      using xdg-open,
- *   3. waits 3 s, homes the relative mouse to the top-left corner, moves to
- *      the center of the 1920x1080 desktop, and left-clicks to play.
+ *   2. opens https://navelect.cv/ in the default browser through GNOME's
+ *      Alt+F2 dialog using xdg-open,
+ *   3. waits for the page, homes the relative mouse to the top-left corner,
+ *      moves it over the browser, and slowly scrolls down with the wheel.
  *
  * It auto-types on every USB enumeration.  The production firmware remains
  * Safe Idle on cold boot and never does this.
@@ -26,7 +26,7 @@
 
 #define AUTOPLAY_MOUNT_SETTLE_MS 2000u
 #define AUTOPLAY_KEY_DELAY_MS 15u
-#define AUTOPLAY_BROWSER_SETTLE_MS 3000u
+#define AUTOPLAY_BROWSER_SETTLE_MS 4000u
 
 /*
  * Fedora GNOME desktop used for this bench test is 1920x1080.
@@ -40,16 +40,10 @@
 #define AUTOPLAY_MOUSE_HOME_STEP_MS 1u
 #define AUTOPLAY_MOUSE_MOVE_STEP_MS 4u
 #define AUTOPLAY_MOUSE_SETTLE_MS 250u
-#define AUTOPLAY_CLICK_HOLD_MS 80u
-
-/*
- * 0x01 = left click (play/pause).  A right click would open the browser's
- * context menu instead of starting playback, so playback uses left click.
- */
-#define AUTOPLAY_CLICK_BUTTON 0x01u
+#define AUTOPLAY_SCROLL_INTERVAL_MS 200u
 
 static const char s_browser_command[] =
-    "xdg-open https://www.youtube.com/shorts/HPjGaGlF5XY";
+    "xdg-open https://navelect.cv/";
 
 static const hid_step_t s_steps[] = {
     // GNOME "Run a Command" dialog (Alt+F2).
@@ -89,9 +83,7 @@ typedef enum {
     MOUSE_HOME_SETTLE,
     MOUSE_CENTER_DIAGONAL,
     MOUSE_CENTER_X,
-    MOUSE_CLICK_DOWN,
-    MOUSE_CLICK_UP,
-    MOUSE_DONE,
+    MOUSE_SCROLL,
 } mouse_phase_t;
 
 static void set_led(uint gpio, bool on) {
@@ -123,9 +115,16 @@ static void mouse_start(uint32_t now_ms) {
     s_mouse_next_ms = now_ms;
 }
 
-static bool mouse_task(uint32_t now_ms) {
-    if ((int32_t)(now_ms - s_mouse_next_ms) < 0) {
+static bool mouse_scroll(int8_t wheel) {
+    if (!tud_hid_n_ready(1)) {
         return false;
+    }
+    return tud_hid_n_mouse_report(1, 0, 0, 0, 0, wheel, 0);
+}
+
+static void mouse_task(uint32_t now_ms) {
+    if ((int32_t)(now_ms - s_mouse_next_ms) < 0) {
+        return;
     }
 
     switch (s_mouse_phase) {
@@ -165,34 +164,23 @@ static bool mouse_task(uint32_t now_ms) {
                 const uint32_t x_steps =
                     AUTOPLAY_SCREEN_WIDTH / 2u - AUTOPLAY_SCREEN_HEIGHT / 2u;
                 if (s_mouse_steps >= x_steps) {
-                    s_mouse_phase = MOUSE_CLICK_DOWN;
+                    s_mouse_phase = MOUSE_SCROLL;
                     s_mouse_steps = 0;
                     s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_SETTLE_MS;
                 }
             }
             break;
 
-        case MOUSE_CLICK_DOWN:
-            if (mouse_send(AUTOPLAY_CLICK_BUTTON, 0, 0)) {
-                s_mouse_phase = MOUSE_CLICK_UP;
-                s_mouse_next_ms = now_ms + AUTOPLAY_CLICK_HOLD_MS;
+        case MOUSE_SCROLL:
+            // Small wheel-down ticks keep the scroll slow and continuous.
+            if (mouse_scroll(-1)) {
+                s_mouse_next_ms = now_ms + AUTOPLAY_SCROLL_INTERVAL_MS;
             }
             break;
-
-        case MOUSE_CLICK_UP:
-            if (mouse_send(0, 0, 0)) {
-                s_mouse_phase = MOUSE_DONE;
-                s_mouse_next_ms = now_ms + AUTOPLAY_MOUSE_SETTLE_MS;
-            }
-            break;
-
-        case MOUSE_DONE:
-            return true;
 
         default:
-            return true;
+            break;
     }
-    return false;
 }
 
 int main(void) {
@@ -264,9 +252,7 @@ int main(void) {
                 break;
 
             case TEST_MOUSE:
-                if (mouse_task(now_ms)) {
-                    phase = TEST_DONE;
-                }
+                mouse_task(now_ms);
                 break;
 
             case TEST_DONE:
