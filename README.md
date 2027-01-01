@@ -304,6 +304,10 @@ In that build:
 The MSC interface is always present in this variant, so entering/exiting
 config does not reconnect the USB device. It never auto-fires.
 
+The red LED blinks at 300 ms while the PDF copy action runs. This variant
+also forces an SD initialization attempt even if card-detect is not asserted
+and logs `SD_DIAG` results over CDC.
+
 ## ⚠️ Hardware Errata & Notes (Rev 2.0)
 * **Silkscreen typo on SWD pads:** Both leftmost (`TPSWD1`) and middle (`TPSWCLK1`) test pads are labeled `SWCLK_TP` on `F.SilkS`; leftmost is actually `SWDIO`.
 * **LED package mismatch:** `LEDGREEN1` is **0805** while Red/Blue are **0603** — account for this in assembly/pick-and-place.

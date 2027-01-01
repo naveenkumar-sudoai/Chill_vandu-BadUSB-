@@ -107,6 +107,10 @@ This build has no Mode 1 and no three-mode selection state machine:
 * It never auto-fires.  `system.txt` and `mode2.txt` are edited through the
   GPIO18 config drive as usual.
 
+While the PDF copy action runs, the red LED blinks at 300 ms.  This variant
+also attempts microSD initialization even when the card-detect input is not
+asserted, and logs `SD_DIAG raw_cd=... try=... init=... mount=...` over CDC.
+
 The PDF copy action requires `HOST_OS=windows` or `HOST_OS=linux`, a mounted
 microSD card, and `AUTHORIZED=1`.  It writes a helper script to the card,
 opens the host Documents folder, copies every `*.pdf` recursively into

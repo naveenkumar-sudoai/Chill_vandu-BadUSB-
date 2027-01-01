@@ -298,9 +298,11 @@ static bool sd_initialize_protocol(void) {
 sd_card_result_t sd_card_init(void) {
     sd_card_deinit();
 
+#ifndef CHILL_VANDU_FORCE_SD
     if (!sd_card_present()) {
         return SD_CARD_NOT_PRESENT;
     }
+#endif
     if (!sd_spi_bus_init()) {
         return SD_CARD_IO_ERROR;
     }

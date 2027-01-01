@@ -115,7 +115,9 @@ target_compile_definitions(chill_vandu_firmware PRIVATE
 
 if(CHILL_VANDU_SIMPLE_BROWSER)
     target_compile_definitions(chill_vandu_firmware PRIVATE
-        CHILL_VANDU_ALWAYS_MSC=1)
+        CHILL_VANDU_ALWAYS_MSC=1
+        CHILL_VANDU_FORCE_SD=1
+        CHILL_VANDU_SD_DIAG=1)
 endif()
 
 pico_add_extra_outputs(chill_vandu_firmware)

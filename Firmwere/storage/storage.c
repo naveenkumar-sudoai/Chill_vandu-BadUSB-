@@ -7,6 +7,10 @@
 #include "pico/stdlib.h"
 #include "pico/time.h"
 
+#ifdef CHILL_VANDU_SD_DIAG
+#include "logging/logging.h"
+#endif
+
 #include "storage/sd_card.h"
 #include "storage/storage_flash.h"
 
@@ -98,10 +102,25 @@ bool storage_refresh(void) {
     s_last_retry_ms = now_ms();
     s_sd_mount_failed = false;
 
+#ifdef CHILL_VANDU_FORCE_SD
+    const bool sd_present = true;
+#else
     const bool sd_present = sd_card_present();
+#endif
+#ifdef CHILL_VANDU_SD_DIAG
+    logging_log('I', "SD_DIAG raw_cd=%u try=%u",
+                sd_card_present() ? 1u : 0u, sd_present ? 1u : 0u);
+#endif
     if (sd_present) {
-        if (sd_card_init() == SD_CARD_OK) {
+        const sd_card_result_t sd_result = sd_card_init();
+#ifdef CHILL_VANDU_SD_DIAG
+        logging_log('I', "SD_DIAG init=%d", (int)sd_result);
+#endif
+        if (sd_result == SD_CARD_OK) {
             const FRESULT fr = f_mount(&s_fs_sd, "0:", 1);
+#ifdef CHILL_VANDU_SD_DIAG
+            logging_log('I', "SD_DIAG mount=%u", (unsigned)fr);
+#endif
             if (fr == FR_OK) {
                 s_backend = STORAGE_BACKEND_SD;
                 s_fs_ready = true;

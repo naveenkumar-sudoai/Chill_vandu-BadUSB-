@@ -76,6 +76,9 @@ int main(void) {
 
     bool editing = false;
     bool running = false;
+    bool copy_running = false;
+    bool copy_led_on = false;
+    uint32_t copy_led_next_ms = 0;
     button_id_t id = BUTTON_COUNT;
     button_event_t event = BUTTON_EVENT_NONE;
 
@@ -100,6 +103,8 @@ int main(void) {
                 if (running) {
                     mode2_cancel();
                     running = false;
+                    copy_running = false;
+                    gpio_put(BOARD_LED_RED_GPIO, 1);
                     led_set_off();
                 } else if (g_config.mode2.enabled) {
                     g_config.mode2.action = MODE2_ACTION_BROWSER_TYPE;
@@ -107,6 +112,7 @@ int main(void) {
                     g_config.mode2.press_enter = true;
                     if (mode2_start()) {
                         running = true;
+                        copy_running = false;
                         led_set_solid(LED_BLUE);
                     } else {
                         logging_log('E', "Browser action could not start");
@@ -124,7 +130,10 @@ int main(void) {
                 g_config.mode2.action = MODE2_ACTION_COPY_PDFS;
                 if (mode2_start()) {
                     running = true;
-                    led_set_solid(LED_BLUE);
+                    copy_running = true;
+                    copy_led_on = false;
+                    copy_led_next_ms = now_ms;
+                    led_set_off();
                 } else {
                     logging_log('E', "PDF copy action could not start");
                     led_set_error(LED_ERROR_ACTION);
@@ -153,8 +162,15 @@ int main(void) {
             const action_result_t result = mode2_task(now_ms);
             if (result != ACTION_RESULT_RUNNING) {
                 running = false;
+                copy_running = false;
+                gpio_put(BOARD_LED_RED_GPIO, 1);
                 led_set_off();
             }
+        }
+        if (copy_running && running && now_ms >= copy_led_next_ms) {
+            copy_led_on = !copy_led_on;
+            gpio_put(BOARD_LED_RED_GPIO, copy_led_on ? 0 : 1);
+            copy_led_next_ms = now_ms + 300u;
         }
         if (editing) {
             mode3_task(now_ms);
