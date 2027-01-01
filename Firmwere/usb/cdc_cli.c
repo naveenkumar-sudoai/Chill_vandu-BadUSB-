@@ -163,8 +163,11 @@ static void print_mode2(void) {
     cli_printf("MODE2 ACTION=%s\r\n",
                config_mode2_action_name(g_config.mode2.action));
     cli_printf("MODE2 URL=%s\r\n", g_config.mode2.url);
+    cli_printf("MODE2 MESSAGE=%s\r\n", g_config.mode2.message);
     cli_printf("MODE2 OPEN_BROWSER=%d\r\n",
                g_config.mode2.open_browser ? 1 : 0);
+    cli_printf("MODE2 PRESS_ENTER=%d\r\n",
+               g_config.mode2.press_enter ? 1 : 0);
     cli_printf("MODE2 SOURCE_DIR=%s\r\n", g_config.mode2.source_dir);
     cli_printf("MODE2 DEST_DIR=%s\r\n", g_config.mode2.dest_dir);
     cli_printf("MODE2 FILES=%s\r\n", g_config.mode2.files);
@@ -303,9 +306,14 @@ static void cmd_get(char *args) {
                        config_mode2_action_name(g_config.mode2.action));
         } else if (eq_ci(key, "URL")) {
             cli_printf("MODE2 URL=%s\r\n", g_config.mode2.url);
+        } else if (eq_ci(key, "MESSAGE") || eq_ci(key, "MSG")) {
+            cli_printf("MODE2 MESSAGE=%s\r\n", g_config.mode2.message);
         } else if (eq_ci(key, "OPEN_BROWSER")) {
             cli_printf("MODE2 OPEN_BROWSER=%d\r\n",
                        g_config.mode2.open_browser ? 1 : 0);
+        } else if (eq_ci(key, "PRESS_ENTER")) {
+            cli_printf("MODE2 PRESS_ENTER=%d\r\n",
+                       g_config.mode2.press_enter ? 1 : 0);
         } else if (eq_ci(key, "SOURCE_DIR")) {
             cli_printf("MODE2 SOURCE_DIR=%s\r\n", g_config.mode2.source_dir);
         } else if (eq_ci(key, "DEST_DIR")) {

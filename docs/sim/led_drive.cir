@@ -1,0 +1,46 @@
+* Chill Vandu Rev 2.0 - Active-Low Status LED Drive Current Sweep (3.0V - 3.6V)
+* Actual BOM resistor values:
+*   LEDRED1  (KT-0603R, C2286): R3 = 330 ohm (GPIO26), red AlGaInP Vf ~ 2.0V
+*   LEDBLUE1 (0603, C2288)    : R4 = 100 ohm (GPIO25), blue InGaN Vf ~ 2.95V
+*   LEDGREEN1(0805G, C2297)   : R5 = 100 ohm (GPIO24), green InGaN Vf ~ 3.0V
+*   (Also compare yellow-green GaP worst-case Vf ~ 2.1V @ 100 ohm!)
+
+.model D_RED   D(IS=1e-18 N=1.9 RS=8)
+.model D_BLUE  D(IS=1e-26 N=1.9 RS=10)
+.model D_GREEN D(IS=1e-27 N=1.9 RS=10)
+.model D_YGRN  D(IS=1e-19 N=1.95 RS=8)
+
+Vdd vcc 0 3.3
+* RP2040 nominal sink Vol ~ I * 22 ohm (~8-12mA drive mode)
+R3 vcc r3_a 330
+D_R r3_a r3_k D_RED
+Rgpio_r r3_k 0 22
+
+R4 vcc r4_a 100
+D_B r4_a r4_k D_BLUE
+Rgpio_b r4_k 0 22
+
+R5 vcc r5_a 100
+D_G r5_a r5_k D_GREEN
+Rgpio_g r5_k 0 22
+
+R5y vcc r5y_a 100
+D_Y r5y_a r5y_k D_YGRN
+Rgpio_y r5y_k 0 22
+
+.control
+set wr_vecnames
+set wr_singlescale
+dc Vdd 3.0 3.6 0.02
+let i_red_ma   = v(r3_k)/22 * 1000
+let i_blue_ma  = v(r4_k)/22 * 1000
+let i_green_ma = v(r5_k)/22 * 1000
+let i_ygrn_ma  = v(r5y_k)/22 * 1000
+let vf_red     = v(r3_a) - v(r3_k)
+let vf_blue    = v(r4_a) - v(r4_k)
+let vf_green   = v(r5_a) - v(r5_k)
+let vf_ygrn    = v(r5y_a) - v(r5y_k)
+wrdata /home/naveenkumar/PROJECTS/Chill_vandu-BadUSB-/docs/sim/led_drive.dat i_red_ma i_blue_ma i_green_ma i_ygrn_ma vf_red vf_blue vf_green vf_ygrn
+quit
+.endc
+.end

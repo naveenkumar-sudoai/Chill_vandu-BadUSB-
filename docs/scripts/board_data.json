@@ -1,0 +1,756 @@
+{
+  "project": "Chill Vandu BadUSB",
+  "vendor": "Navelect Electronics",
+  "revision": "REV 2.0",
+  "branch": "main",
+  "commit": "22f6a58",
+  "jlcpcb_order": {
+    "design": "chill_vandu_Y9",
+    "batch": "W2026122018443598"
+  },
+  "compact_rev1": {
+    "bbox": {
+      "xmin": 102.819,
+      "xmax": 144.831,
+      "ymin": 72.009,
+      "ymax": 94.031
+    },
+    "width_mm": 42.012,
+    "height_mm": 22.022,
+    "area_mm2": 925.17,
+    "total_segments": 367,
+    "total_track_mm": 528.732,
+    "layer_track_mm": {
+      "F.Cu": 321.98,
+      "B.Cu": 206.752
+    },
+    "width_track_mm": {
+      "0.20 mm": 397.347,
+      "0.40 mm": 129.589,
+      "0.50 mm": 1.796
+    },
+    "net_lengths_mm": {
+      "/3V3": 121.2646,
+      "/GPIO5": 31.892,
+      "/GPIO6": 27.4402,
+      "Net-(U3-SWCLK)": 26.4632,
+      "/GPIO7": 18.2069,
+      "/SD_D1": 17.9078,
+      "/QSPI_SS": 17.7018,
+      "/SDA": 17.4619,
+      "Net-(U3-VREG_VOUT)": 17.0323,
+      "/GPIO4": 16.8185,
+      "/VBUS": 15.5911,
+      "/SD_D0": 15.2993,
+      "/SD_CD": 14.8089,
+      "/SD_CMD": 13.5065,
+      "/SCL": 13.3906,
+      "/SD_D2": 11.9169,
+      "GND": 11.4555,
+      "/QSPI_SD1": 11.3474,
+      "/SD_D3": 10.4586,
+      "/SD_CLK": 8.8776,
+      "Net-(X1-OSC2)": 7.9299,
+      "/QSPI_SD2": 7.5958,
+      "/QSPI_SD3": 7.2129,
+      "Net-(D1-Pad4)": 6.8603,
+      "Net-(U3-XIN)": 6.0744,
+      "/GPIO3": 6.0594,
+      "Net-(U3-SWD)": 5.9544,
+      "/QSPI_SCLK": 5.8264,
+      "Net-(BOOTSEL1-C)": 4.8608,
+      "/RP_USB_DN": 4.5468,
+      "/RP_USB_DP": 4.5385,
+      "/GPIO2": 3.9242,
+      "/QSPI_SD0": 2.5995,
+      "Net-(U3-XOUT)": 2.4145,
+      "Net-(LEDGREEN1-K)": 2.325,
+      "Net-(LEDRED1-K)": 2.175,
+      "/USB_DP": 2.0468,
+      "/USB_DN": 2.0258,
+      "Net-(LEDBLUE1-K)": 2.0,
+      "Net-(D1-Pad6)": 1.9722,
+      "/RUN": 0.9478
+    },
+    "net_layer_mm": {
+      "/3V3": {
+        "F.Cu": 88.282,
+        "B.Cu": 32.983
+      },
+      "/QSPI_SS": {
+        "F.Cu": 12.464,
+        "B.Cu": 5.238
+      },
+      "Net-(X1-OSC2)": {
+        "F.Cu": 7.93
+      },
+      "Net-(U3-XOUT)": {
+        "F.Cu": 2.414
+      },
+      "GND": {
+        "F.Cu": 11.456
+      },
+      "/SDA": {
+        "F.Cu": 14.546,
+        "B.Cu": 2.916
+      },
+      "/SCL": {
+        "F.Cu": 8.511,
+        "B.Cu": 4.879
+      },
+      "/SD_D2": {
+        "F.Cu": 4.042,
+        "B.Cu": 7.875
+      },
+      "/SD_D3": {
+        "F.Cu": 10.459
+      },
+      "/SD_CMD": {
+        "F.Cu": 5.782,
+        "B.Cu": 7.725
+      },
+      "/SD_CLK": {
+        "F.Cu": 8.878
+      },
+      "/SD_D0": {
+        "F.Cu": 10.552,
+        "B.Cu": 4.747
+      },
+      "/SD_D1": {
+        "F.Cu": 11.573,
+        "B.Cu": 6.335
+      },
+      "/SD_CD": {
+        "F.Cu": 14.809
+      },
+      "Net-(U3-SWD)": {
+        "F.Cu": 3.126,
+        "B.Cu": 2.828
+      },
+      "Net-(U3-XIN)": {
+        "F.Cu": 6.074
+      },
+      "Net-(D1-Pad4)": {
+        "F.Cu": 6.86
+      },
+      "/RP_USB_DN": {
+        "F.Cu": 4.547
+      },
+      "/USB_DP": {
+        "F.Cu": 2.047
+      },
+      "/USB_DN": {
+        "F.Cu": 2.026
+      },
+      "/VBUS": {
+        "F.Cu": 15.591
+      },
+      "Net-(D1-Pad6)": {
+        "F.Cu": 1.972
+      },
+      "/RP_USB_DP": {
+        "F.Cu": 4.539
+      },
+      "/GPIO2": {
+        "F.Cu": 1.655,
+        "B.Cu": 2.269
+      },
+      "/GPIO3": {
+        "F.Cu": 4.152,
+        "B.Cu": 1.907
+      },
+      "/GPIO4": {
+        "F.Cu": 1.669,
+        "B.Cu": 15.15
+      },
+      "/GPIO5": {
+        "F.Cu": 1.419,
+        "B.Cu": 30.473
+      },
+      "/GPIO6": {
+        "F.Cu": 1.493,
+        "B.Cu": 25.947
+      },
+      "/GPIO7": {
+        "F.Cu": 2.338,
+        "B.Cu": 15.869
+      },
+      "Net-(U3-VREG_VOUT)": {
+        "F.Cu": 12.261,
+        "B.Cu": 4.771
+      },
+      "Net-(U3-SWCLK)": {
+        "F.Cu": 2.984,
+        "B.Cu": 23.479
+      },
+      "/RUN": {
+        "F.Cu": 0.948
+      },
+      "/QSPI_SD3": {
+        "F.Cu": 7.213
+      },
+      "/QSPI_SCLK": {
+        "F.Cu": 5.826
+      },
+      "/QSPI_SD0": {
+        "F.Cu": 2.6
+      },
+      "/QSPI_SD2": {
+        "F.Cu": 7.596
+      },
+      "/QSPI_SD1": {
+        "F.Cu": 11.347
+      },
+      "Net-(BOOTSEL1-C)": {
+        "B.Cu": 4.861
+      },
+      "Net-(LEDRED1-K)": {
+        "B.Cu": 2.175
+      },
+      "Net-(LEDGREEN1-K)": {
+        "B.Cu": 2.325
+      },
+      "Net-(LEDBLUE1-K)": {
+        "B.Cu": 2.0
+      }
+    },
+    "net_seg_counts": {
+      "/3V3": 71,
+      "/QSPI_SS": 13,
+      "Net-(X1-OSC2)": 8,
+      "Net-(U3-XOUT)": 3,
+      "GND": 8,
+      "/SDA": 9,
+      "/SCL": 6,
+      "/SD_D2": 9,
+      "/SD_D3": 9,
+      "/SD_CMD": 8,
+      "/SD_CLK": 4,
+      "/SD_D0": 15,
+      "/SD_D1": 12,
+      "/SD_CD": 5,
+      "Net-(U3-SWD)": 9,
+      "Net-(U3-XIN)": 7,
+      "Net-(D1-Pad4)": 7,
+      "/RP_USB_DN": 4,
+      "/USB_DP": 2,
+      "/USB_DN": 2,
+      "/VBUS": 18,
+      "Net-(D1-Pad6)": 2,
+      "/RP_USB_DP": 4,
+      "/GPIO2": 4,
+      "/GPIO3": 4,
+      "/GPIO4": 12,
+      "/GPIO5": 12,
+      "/GPIO6": 12,
+      "/GPIO7": 14,
+      "Net-(U3-VREG_VOUT)": 25,
+      "Net-(U3-SWCLK)": 10,
+      "/RUN": 2,
+      "/QSPI_SD3": 11,
+      "/QSPI_SCLK": 7,
+      "/QSPI_SD0": 2,
+      "/QSPI_SD2": 5,
+      "/QSPI_SD1": 7,
+      "Net-(BOOTSEL1-C)": 2,
+      "Net-(LEDRED1-K)": 1,
+      "Net-(LEDGREEN1-K)": 1,
+      "Net-(LEDBLUE1-K)": 1
+    },
+    "total_vias": 31,
+    "via_sizes": {
+      "0.8/0.4 mm": 6,
+      "0.6/0.3 mm": 17,
+      "0.6/0.4 mm": 8
+    },
+    "via_nets": {
+      "/3V3": 6,
+      "/QSPI_SS": 3,
+      "GND": 1,
+      "/SDA": 1,
+      "/SCL": 1,
+      "/SD_D2": 2,
+      "/SD_CMD": 2,
+      "/SD_D0": 2,
+      "/SD_D1": 2,
+      "Net-(U3-SWD)": 2,
+      "/GPIO2": 1,
+      "/GPIO3": 1,
+      "/GPIO4": 1,
+      "/GPIO5": 1,
+      "/GPIO6": 1,
+      "/GPIO7": 1,
+      "Net-(U3-VREG_VOUT)": 1,
+      "Net-(U3-SWCLK)": 1,
+      "/RUN": 1
+    },
+    "total_footprints": 54,
+    "footprint_layers": {
+      "F.Cu": 34,
+      "B.Cu": 20
+    },
+    "zones": 4
+  },
+  "rev2": {
+    "bbox": {
+      "xmin": 101.01,
+      "xmax": 141.74,
+      "ymin": 55.98,
+      "ymax": 103.87
+    },
+    "width_mm": 40.73,
+    "height_mm": 47.89,
+    "area_mm2": 1950.56,
+    "total_segments": 433,
+    "total_track_mm": 536.995,
+    "layer_track_mm": {
+      "F.Cu": 155.175,
+      "B.Cu": 381.82
+    },
+    "width_track_mm": {
+      "0.20 mm": 494.102,
+      "0.40 mm": 41.137,
+      "0.50 mm": 1.756
+    },
+    "net_lengths_mm": {
+      "GND": 66.1475,
+      "/3V3": 63.9321,
+      "/SCL": 23.7422,
+      "/SDA": 22.7991,
+      "/SD_D2": 18.807,
+      "/GPIO26": 18.6331,
+      "Net-(U3-VREG_VOUT)": 18.3725,
+      "/VBUS": 16.6839,
+      "/SD_D3": 16.6538,
+      "/GPIO25": 16.6325,
+      "/QSPI_SS": 16.3105,
+      "/SD_D1": 16.2317,
+      "/SD_CD": 15.1054,
+      "/SD_D0": 14.6815,
+      "/GPIO18": 14.4568,
+      "/GPIO24": 14.0408,
+      "/GPIO19": 12.7511,
+      "/RUN": 11.9092,
+      "/SD_CLK": 11.8981,
+      "/QSPI_SD2": 11.6749,
+      "Net-(U3-SWCLK)": 11.6212,
+      "/QSPI_SD1": 11.5848,
+      "/GPIO20": 11.5535,
+      "/SD_CMD": 10.9684,
+      "Net-(U3-SWD)": 10.4772,
+      "/QSPI_SD3": 7.5617,
+      "/QSPI_SCLK": 6.4645,
+      "Net-(U3-XIN)": 4.8789,
+      "/QSPI_SD0": 4.8388,
+      "Net-(U3-XOUT)": 4.6768,
+      "/RP_USB_DN": 4.4396,
+      "/RP_USB_DP": 4.4025,
+      "Net-(X1-OSC2)": 4.1274,
+      "/USB_DP": 2.8946,
+      "/USB_DN": 2.8944,
+      "Net-(LEDGREEN1-K)": 2.2664,
+      "Net-(LEDRED1-K)": 2.025,
+      "Net-(LEDBLUE1-K)": 1.9905,
+      "Net-(D1-Pad6)": 1.9722,
+      "Net-(D1-Pad4)": 1.9617,
+      "Net-(BOOTSEL1-C)": 1.9311
+    },
+    "net_layer_mm": {
+      "/QSPI_SS": {
+        "F.Cu": 1.369,
+        "B.Cu": 14.941
+      },
+      "Net-(BOOTSEL1-C)": {
+        "F.Cu": 1.931
+      },
+      "GND": {
+        "F.Cu": 34.625,
+        "B.Cu": 31.523
+      },
+      "Net-(U3-VREG_VOUT)": {
+        "F.Cu": 14.509,
+        "B.Cu": 3.863
+      },
+      "/RUN": {
+        "F.Cu": 8.399,
+        "B.Cu": 3.511
+      },
+      "/3V3": {
+        "F.Cu": 6.763,
+        "B.Cu": 57.169
+      },
+      "/SDA": {
+        "F.Cu": 2.808,
+        "B.Cu": 19.991
+      },
+      "/SCL": {
+        "F.Cu": 2.65,
+        "B.Cu": 21.092
+      },
+      "Net-(U3-SWD)": {
+        "F.Cu": 5.463,
+        "B.Cu": 5.014
+      },
+      "Net-(D1-Pad6)": {
+        "F.Cu": 1.972
+      },
+      "/RP_USB_DP": {
+        "F.Cu": 2.169,
+        "B.Cu": 2.233
+      },
+      "Net-(U3-SWCLK)": {
+        "F.Cu": 6.408,
+        "B.Cu": 5.214
+      },
+      "/USB_DP": {
+        "F.Cu": 2.895
+      },
+      "/USB_DN": {
+        "F.Cu": 2.894
+      },
+      "Net-(D1-Pad4)": {
+        "F.Cu": 1.962
+      },
+      "/VBUS": {
+        "F.Cu": 16.684
+      },
+      "/RP_USB_DN": {
+        "F.Cu": 1.949,
+        "B.Cu": 2.491
+      },
+      "/GPIO26": {
+        "B.Cu": 18.633
+      },
+      "Net-(LEDRED1-K)": {
+        "B.Cu": 2.025
+      },
+      "Net-(LEDGREEN1-K)": {
+        "B.Cu": 2.266
+      },
+      "Net-(X1-OSC2)": {
+        "B.Cu": 4.127
+      },
+      "Net-(U3-XOUT)": {
+        "B.Cu": 4.677
+      },
+      "/GPIO25": {
+        "B.Cu": 16.632
+      },
+      "Net-(LEDBLUE1-K)": {
+        "B.Cu": 1.991
+      },
+      "/GPIO24": {
+        "B.Cu": 14.041
+      },
+      "/SD_D2": {
+        "F.Cu": 9.169,
+        "B.Cu": 9.639
+      },
+      "/SD_D3": {
+        "F.Cu": 7.232,
+        "B.Cu": 9.422
+      },
+      "/SD_CMD": {
+        "B.Cu": 10.968
+      },
+      "/SD_CLK": {
+        "B.Cu": 11.898
+      },
+      "/SD_D0": {
+        "F.Cu": 5.305,
+        "B.Cu": 9.376
+      },
+      "/SD_D1": {
+        "F.Cu": 7.649,
+        "B.Cu": 8.583
+      },
+      "/SD_CD": {
+        "B.Cu": 15.105
+      },
+      "/GPIO18": {
+        "B.Cu": 14.457
+      },
+      "Net-(U3-XIN)": {
+        "B.Cu": 4.879
+      },
+      "/GPIO20": {
+        "B.Cu": 11.553
+      },
+      "/GPIO19": {
+        "B.Cu": 12.751
+      },
+      "/QSPI_SD3": {
+        "B.Cu": 7.562
+      },
+      "/QSPI_SCLK": {
+        "B.Cu": 6.464
+      },
+      "/QSPI_SD0": {
+        "B.Cu": 4.839
+      },
+      "/QSPI_SD2": {
+        "F.Cu": 6.803,
+        "B.Cu": 4.872
+      },
+      "/QSPI_SD1": {
+        "F.Cu": 3.569,
+        "B.Cu": 8.016
+      }
+    },
+    "net_seg_counts": {
+      "/QSPI_SS": 11,
+      "Net-(BOOTSEL1-C)": 2,
+      "GND": 74,
+      "Net-(U3-VREG_VOUT)": 21,
+      "/RUN": 7,
+      "/3V3": 83,
+      "/SDA": 10,
+      "/SCL": 6,
+      "Net-(U3-SWD)": 7,
+      "Net-(D1-Pad6)": 3,
+      "/RP_USB_DP": 6,
+      "Net-(U3-SWCLK)": 5,
+      "/USB_DP": 2,
+      "/USB_DN": 2,
+      "Net-(D1-Pad4)": 2,
+      "/VBUS": 21,
+      "/RP_USB_DN": 9,
+      "/GPIO26": 4,
+      "Net-(LEDRED1-K)": 1,
+      "Net-(LEDGREEN1-K)": 2,
+      "Net-(X1-OSC2)": 3,
+      "Net-(U3-XOUT)": 4,
+      "/GPIO25": 5,
+      "Net-(LEDBLUE1-K)": 2,
+      "/GPIO24": 3,
+      "/SD_D2": 16,
+      "/SD_D3": 18,
+      "/SD_CMD": 7,
+      "/SD_CLK": 11,
+      "/SD_D0": 13,
+      "/SD_D1": 14,
+      "/SD_CD": 7,
+      "/GPIO18": 4,
+      "Net-(U3-XIN)": 4,
+      "/GPIO20": 5,
+      "/GPIO19": 4,
+      "/QSPI_SD3": 5,
+      "/QSPI_SCLK": 5,
+      "/QSPI_SD0": 5,
+      "/QSPI_SD2": 9,
+      "/QSPI_SD1": 11
+    },
+    "total_vias": 61,
+    "via_sizes": {
+      "0.6/0.3 mm": 36,
+      "0.8/0.4 mm": 17,
+      "0.6/0.4 mm": 8
+    },
+    "via_nets": {
+      "/QSPI_SS": 1,
+      "GND": 23,
+      "Net-(U3-VREG_VOUT)": 3,
+      "/RUN": 1,
+      "/3V3": 17,
+      "Net-(U3-SWD)": 1,
+      "/RP_USB_DP": 1,
+      "Net-(U3-SWCLK)": 1,
+      "/RP_USB_DN": 1,
+      "/SD_D2": 2,
+      "/SD_D3": 2,
+      "/SD_D0": 2,
+      "/SD_D1": 2,
+      "/QSPI_SD2": 2,
+      "/QSPI_SD1": 2
+    },
+    "total_footprints": 59,
+    "footprint_layers": {
+      "F.Cu": 24,
+      "B.Cu": 35
+    },
+    "zones": 3
+  },
+  "bom": [
+    {
+      "\ufeffDesignator": "BOOTSEL1, SW1, SW2, SW3, SW4",
+      "Footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "Quantity": "5",
+      "Value": "TS-1187A-B-A-B",
+      "LCSC Part #": "C318884"
+    },
+    {
+      "\ufeffDesignator": "C1, C10, C11, C12, C13, C15, C18, C19, C3, C6, C8, C9",
+      "Footprint": "603",
+      "Quantity": "12",
+      "Value": "100nF",
+      "LCSC Part #": "C14663"
+    },
+    {
+      "\ufeffDesignator": "C14, C2",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "10uF",
+      "LCSC Part #": "C19702"
+    },
+    {
+      "\ufeffDesignator": "C16, C17",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "27pF",
+      "LCSC Part #": "C1656"
+    },
+    {
+      "\ufeffDesignator": "C20, C4, C5, C7",
+      "Footprint": "603",
+      "Quantity": "4",
+      "Value": "1uF",
+      "LCSC Part #": "C59782"
+    },
+    {
+      "\ufeffDesignator": "CARD1",
+      "Footprint": "TF-SMD_TF-PUSH",
+      "Quantity": "1",
+      "Value": "TF PUSH",
+      "LCSC Part #": "C393941"
+    },
+    {
+      "\ufeffDesignator": "D1",
+      "Footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "Quantity": "1",
+      "Value": "USBLC6-2SC6",
+      "LCSC Part #": "C7519"
+    },
+    {
+      "\ufeffDesignator": "J1",
+      "Footprint": "PinHeader_1x04_P2.54mm_Vertical",
+      "Quantity": "1",
+      "Value": "Conn_01x04",
+      "LCSC Part #": ""
+    },
+    {
+      "\ufeffDesignator": "LEDBLUE1",
+      "Footprint": "LED0603-RD",
+      "Quantity": "1",
+      "Value": "Blue light 0603",
+      "LCSC Part #": "C2288"
+    },
+    {
+      "\ufeffDesignator": "LEDGREEN1",
+      "Footprint": "LED0805-R-RD",
+      "Quantity": "1",
+      "Value": "0805G",
+      "LCSC Part #": "C2297"
+    },
+    {
+      "\ufeffDesignator": "LEDRED1",
+      "Footprint": "LED-SMD_L1.6-W0.8-R-RD",
+      "Quantity": "1",
+      "Value": "KT-0603R",
+      "LCSC Part #": "C2286"
+    },
+    {
+      "\ufeffDesignator": "R1, R15",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "1k\u03a9",
+      "LCSC Part #": "C21190"
+    },
+    {
+      "\ufeffDesignator": "R10, R2, R6, R7, R8, R9",
+      "Footprint": "603",
+      "Quantity": "6",
+      "Value": "10k\u03a9",
+      "LCSC Part #": "C25804"
+    },
+    {
+      "\ufeffDesignator": "R11, R12",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "27\u03a9",
+      "LCSC Part #": "C25190"
+    },
+    {
+      "\ufeffDesignator": "R16, R17",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "4.7k\u03a9",
+      "LCSC Part #": "C23162"
+    },
+    {
+      "\ufeffDesignator": "R3",
+      "Footprint": "603",
+      "Quantity": "1",
+      "Value": "330\u03a9",
+      "LCSC Part #": "C23138"
+    },
+    {
+      "\ufeffDesignator": "R4, R5",
+      "Footprint": "603",
+      "Quantity": "2",
+      "Value": "100\u03a9",
+      "LCSC Part #": "C22775"
+    },
+    {
+      "\ufeffDesignator": "TPGND1, TPSWCLK1, TPSWD1",
+      "Footprint": "TestPoint_Pad_D1.0mm",
+      "Quantity": "3",
+      "Value": "TestPoint",
+      "LCSC Part #": ""
+    },
+    {
+      "\ufeffDesignator": "U1",
+      "Footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+      "Quantity": "1",
+      "Value": "W25Q128JVSIQTR",
+      "LCSC Part #": "C97521"
+    },
+    {
+      "\ufeffDesignator": "U2",
+      "Footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+      "Quantity": "1",
+      "Value": "LW5433A23E",
+      "LCSC Part #": "C20630445"
+    },
+    {
+      "\ufeffDesignator": "U3",
+      "Footprint": "LQFN-56_L7.0-W7.0-P0.4-EP",
+      "Quantity": "1",
+      "Value": "RP2040",
+      "LCSC Part #": "C2040"
+    },
+    {
+      "\ufeffDesignator": "USB2",
+      "Footprint": "USB-AM-TH_AM90",
+      "Quantity": "1",
+      "Value": "AM90",
+      "LCSC Part #": "C404965"
+    },
+    {
+      "\ufeffDesignator": "X1",
+      "Footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+      "Quantity": "1",
+      "Value": "X322512MSB4SI",
+      "LCSC Part #": "C9002"
+    }
+  ],
+  "positions_count": 54,
+  "firmware": {
+    "bin_bytes": 109964,
+    "uf2_bytes": 220160,
+    "flash_total_bytes": 16777216,
+    "config_offset_hex": "0x00C00000",
+    "config_size_bytes": 4194304,
+    "sram_bytes": 270336
+  },
+  "stackup": {
+    "layers": 2,
+    "total_thickness_mm": 1.6,
+    "copper_thickness_mm": 0.035,
+    "copper_oz": 1.0,
+    "core_thickness_mm": 1.51,
+    "material": "FR-4",
+    "epsilon_r": 4.5,
+    "loss_tangent": 0.02,
+    "solder_mask_mm": 0.01
+  }
+}

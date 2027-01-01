@@ -1,0 +1,60 @@
+* Chill Vandu Rev 2.0 - 3.3V PDN Impedance Sweep (AC)
+* Realistic 0603 MLCC parasitics (ESR + ESL + via inductance)
+* Compares: (1) Single 10uF bulk, (2) 10uF + 3x1uF, (3) Full Rev 2.0 bank (10uF + 3x1uF + 8x100nF)
+* Note: C14 (10uF) is on VBUS; 3V3 rail carries C2 (10uF), C5+C7 (2x1uF, plus C20=1uF on 1.1V core),
+*       and 8x100nF (C1, C3, C6, C8, C9, C10, C11, C12, C13, C15 = 10x100nF total across 3V3).
+* We simulate the actual 3V3 rail decoupling bank:
+*   1x 10uF (C2) + 2x 1uF (C5, C7) + 10x 100nF (C1, C3, C6, C8, C9, C10, C11, C12, C13, C15)
+*   with LDO LW5433A23E low-freq output model (R_ldo=0.35 ohm, L_ldo=200nH loop).
+
+.param f_start=1k
+.param f_stop=500Meg
+
+* Case A: Single 10uF 0603 MLCC + LDO
+I_a n_a 0 AC 1
+Rldo_a n_a n_ldoa 0.35
+Lldo_a n_ldoa 0 500n
+R10_a n_a n_a1 20m
+L10_a n_a1 n_a2 1.2n
+C10_a n_a2 0 10u
+
+* Case B: 10uF + 2x 1uF (C2, C5, C7) + LDO
+I_b n_b 0 AC 1
+Rldo_b n_b n_ldob 0.35
+Lldo_b n_ldob 0 500n
+R10_b n_b n_b1 20m
+L10_b n_b1 n_b2 1.2n
+C10_b n_b2 0 10u
+R1_b n_b n_b3 25m
+L1_b n_b3 n_b4 0.55n
+C1_b n_b4 0 2u
+
+* Case C: Full Chill Vandu Rev 2.0 3V3 bank (10uF + 2x1uF + 10x100nF) + LDO
+*   Parallel of 10 identical 100nF 0603 MLCCs: ESR=40m/10=4m, ESL=1.1n/10=0.11n, C=1uF
+*   Parallel of 2x 1uF 0603 MLCCs: ESR=50m/2=25m, ESL=1.1n/2=0.55n, C=2uF
+*   (Includes ~0.1nH spread/via coupling term)
+I_c n_c 0 AC 1
+Rldo_c n_c n_ldoc 0.35
+Lldo_c n_ldoc 0 500n
+R10_c n_c n_c1 20m
+L10_c n_c1 n_c2 1.2n
+C10_c n_c2 0 10u
+R1_c n_c n_c3 25m
+L1_c n_c3 n_c4 0.55n
+C1_c n_c4 0 2u
+R100_c n_c n_c5 4m
+L100_c n_c5 n_c6 0.14n
+C100_c n_c6 0 1.0u
+
+.control
+set wr_vecnames
+set wr_singlescale
+ac dec 80 1k 500Meg
+let z_a = vm(n_a)
+let z_b = vm(n_b)
+let z_c = vm(n_c)
+let z_tgt = 0.066 * (1 + 0*frequency)
+wrdata /home/naveenkumar/PROJECTS/Chill_vandu-BadUSB-/docs/sim/pdn_impedance.dat z_a z_b z_c z_tgt
+quit
+.endc
+.end

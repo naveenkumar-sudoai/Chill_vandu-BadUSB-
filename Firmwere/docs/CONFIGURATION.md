@@ -66,7 +66,9 @@ arming.
 ENABLED=1
 ACTION=rickroll
 URL=https://www.youtube.com/watch?v=dQw4w9WgXcQ
+MESSAGE=Hello from Chill Vandu
 OPEN_BROWSER=1
+PRESS_ENTER=1
 SOURCE_DIR=C:\TestDocs
 DEST_DIR=/chill_vandu/backups
 FILES=test1.txt,test2.txt
@@ -78,9 +80,11 @@ OPEN_DELAY_MS=2500
 | Key | Default | Allowed |
 |---|---|---|
 | `ENABLED` | 1 | `0` or `1` |
-| `ACTION` | `rickroll` | `rickroll` or `backup_demo` (case-insensitive) |
+| `ACTION` | `rickroll` | `rickroll`, `backup_demo` or `browser_type` (case-insensitive) |
 | `URL` | Rick Astley YouTube URL | length ≤255; must begin `http://` or `https://`; printable; no whitespace, `"`, `\`, backtick, `$` |
+| `MESSAGE` | `Hello from Chill Vandu` | 1–192 printable ASCII characters; used by `browser_type` |
 | `OPEN_BROWSER` | 1 | `0` or `1`; for `rickroll`, 1 opens/launches the browser, 0 types the URL into the focused address bar |
+| `PRESS_ENTER` | 1 | `0` or `1`; for `browser_type`, press Enter after typing `MESSAGE` |
 | `SOURCE_DIR` | `C:\TestDocs` | length ≤160; safe path characters; no `..`; re-checked as absolute `X:\...` Windows path when backup is armed |
 | `DEST_DIR` | `/chill_vandu/backups` | must be under `/chill_vandu/backups`; safe path segments |
 | `FILES` | `test1.txt,test2.txt` | comma-separated base names; ≤16 files, each ≤64 chars; no path separators; no `..`; spaces around commas are normalized |
@@ -96,6 +100,25 @@ OPEN_DELAY_MS=2500
 * macOS: `Cmd+Space`, `Safari`, Enter, `Cmd+L`, URL, Enter (unless
   `OPEN_BROWSER=0`).
 * Linux: `Alt+F2`, `xdg-open "<URL>"`, Enter (unless `OPEN_BROWSER=0`).
+
+**`browser_type` behavior**
+
+`browser_type` uses the same host-specific browser launch sequence as
+`rickroll`, waits `OPEN_DELAY_MS` for the page to load, types `MESSAGE` with
+the US HID layout, and presses Enter when `PRESS_ENTER=1`.  It requires
+`OPEN_BROWSER=1`.  A typical configuration for ChatGPT is:
+
+```
+ACTION=browser_type
+URL=https://chatgpt.com/
+MESSAGE=Hello from Chill Vandu
+OPEN_BROWSER=1
+PRESS_ENTER=1
+OPEN_DELAY_MS=10000
+```
+
+The page must have its text composer focused; `browser_type` does not click.
+ChatGPT normally focuses its composer when the page loads.
 
 **`backup_demo` authorization and files**
 

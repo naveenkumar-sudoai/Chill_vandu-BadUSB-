@@ -1,0 +1,41 @@
+* Chill Vandu Rev 2.0 - USB Full-Speed (12 Mbps) Series Termination Transient
+* Compares R11/R12 = 0 ohm vs 27 ohm (fitted) vs 45 ohm
+* RP2040 USB FS driver (~12 ohm nominal internal Ron, ~4ns rise/fall)
+* USBLC6-2SC6 ESD clamp parasitic capacitance: 3.5pF typ (C_esd)
+* Lossy/characteristic 90-ohm differential pair (45-ohm single-ended Zo)
+*   with 0.5m cable + board segment (~2.6ns one-way delay) to highlight reflection control
+
+.param Zo=45
+.param Td=2.6n
+
+* Case 0: Unterminated (R_ser = 0 ohm)
+V0 s0 0 PULSE(0 3.3 2n 3.5n 3.5n 38n 83.33n)
+Rdrv0 s0 tx0 12
+Cesd0 tx0 0 3.5p
+T0 tx0 0 rx0 0 Z0={Zo} TD={Td}
+Cload0 rx0 0 8p
+
+* Case 27: Fitted Chill Vandu Rev 2.0 (R11/R12 = 27 ohm)
+V27 s27 0 PULSE(0 3.3 2n 3.5n 3.5n 38n 83.33n)
+Rdrv27 s27 r27 12
+Rser27 r27 tx27 27
+Cesd27 tx27 0 3.5p
+T27 tx27 0 rx27 0 Z0={Zo} TD={Td}
+Cload27 rx27 0 8p
+
+* Case 45: Over-damped reference (R_ser = 45 ohm)
+V45 s45 0 PULSE(0 3.3 2n 3.5n 3.5n 38n 83.33n)
+Rdrv45 s45 r45 12
+Rser45 r45 tx45 45
+Cesd45 tx45 0 3.5p
+T45 tx45 0 rx45 0 Z0={Zo} TD={Td}
+Cload45 rx45 0 8p
+
+.control
+set wr_vecnames
+set wr_singlescale
+tran 0.05n 45n
+wrdata /home/naveenkumar/PROJECTS/Chill_vandu-BadUSB-/docs/sim/usb_termination.dat v(rx0) v(rx27) v(rx45) v(s27)
+quit
+.endc
+.end

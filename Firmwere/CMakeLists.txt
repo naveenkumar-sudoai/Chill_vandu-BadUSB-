@@ -57,6 +57,14 @@ set(CHILL_VANDU_SOURCES
 
 add_executable(chill_vandu_firmware ${CHILL_VANDU_SOURCES})
 
+option(CHILL_VANDU_AUTOPLAY_BROWSER_TYPE
+       "Test build: auto-arm Mode 2 browser_type on boot (not for production)"
+       OFF)
+if(CHILL_VANDU_AUTOPLAY_BROWSER_TYPE)
+    target_compile_definitions(chill_vandu_firmware PRIVATE
+        CHILL_VANDU_AUTOPLAY_BROWSER_TYPE=1)
+endif()
+
 pico_generate_pio_header(chill_vandu_firmware
     "${CMAKE_CURRENT_LIST_DIR}/third_party/pico_pio_spi/spi.pio")
 

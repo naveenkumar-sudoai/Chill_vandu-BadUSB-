@@ -29,6 +29,12 @@ typedef enum {
 void ui_init(void);
 void ui_task(uint32_t now_ms);
 
+// Test-build helper: start Mode 2's browser_type action immediately when the
+// caller has confirmed the host is ready.  Returns false if Mode 2 is not
+// configured for browser_type or cannot start.  Production callers never use
+// this, so Safe Idle remains the default.
+bool ui_auto_start_mode2(uint32_t now_ms);
+
 ui_state_t ui_state(void);
 const char *ui_state_name(ui_state_t state);
 

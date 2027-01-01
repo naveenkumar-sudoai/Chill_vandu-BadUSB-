@@ -325,7 +325,10 @@ void config_defaults(chill_config_t *cfg) {
     cfg->mode2.action = MODE2_ACTION_RICKROLL;
     copy_cstr(cfg->mode2.url, sizeof(cfg->mode2.url),
               "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+    copy_cstr(cfg->mode2.message, sizeof(cfg->mode2.message),
+              "Hello from Chill Vandu");
     cfg->mode2.open_browser = true;
+    cfg->mode2.press_enter = true;
     copy_cstr(cfg->mode2.source_dir, sizeof(cfg->mode2.source_dir),
               "C:\\TestDocs");
     copy_cstr(cfg->mode2.dest_dir, sizeof(cfg->mode2.dest_dir),
@@ -406,6 +409,8 @@ const char *config_mode2_action_name(mode2_action_t action) {
             return "rickroll";
         case MODE2_ACTION_BACKUP_DEMO:
             return "backup_demo";
+        case MODE2_ACTION_BROWSER_TYPE:
+            return "browser_type";
     }
     return "rickroll";
 }
@@ -488,7 +493,12 @@ static bool apply_mode2(chill_config_t *cfg, const char *key,
             cfg->mode2.action = MODE2_ACTION_BACKUP_DEMO;
             return true;
         }
-        set_err(err, errlen, "ACTION must be rickroll or backup_demo");
+        if (eq_ci(value, "browser_type")) {
+            cfg->mode2.action = MODE2_ACTION_BROWSER_TYPE;
+            return true;
+        }
+        set_err(err, errlen,
+                "ACTION must be rickroll, backup_demo or browser_type");
         return false;
     }
     if (eq_ci(key, "URL")) {
@@ -506,6 +516,25 @@ static bool apply_mode2(chill_config_t *cfg, const char *key,
             return false;
         }
         cfg->mode2.open_browser = flag;
+        return true;
+    }
+    if (eq_ci(key, "MESSAGE") || eq_ci(key, "MSG")) {
+        if (strlen(value) > CFG_MODE2_MESSAGE_MAX ||
+            !printable_ascii(value) || strlen(value) == 0) {
+            set_err(err, errlen,
+                    "MESSAGE must be 1..%u printable ASCII characters",
+                    CFG_MODE2_MESSAGE_MAX);
+            return false;
+        }
+        return set_string(cfg->mode2.message, sizeof(cfg->mode2.message),
+                          value, err, errlen);
+    }
+    if (eq_ci(key, "PRESS_ENTER")) {
+        if (!parse_bool_value(value, &flag)) {
+            set_err(err, errlen, "PRESS_ENTER must be 0 or 1");
+            return false;
+        }
+        cfg->mode2.press_enter = flag;
         return true;
     }
     if (eq_ci(key, "SOURCE_DIR")) {
@@ -689,13 +718,16 @@ static int format_file(config_section_t section, const chill_config_t *cfg,
             n = snprintf(
                 out, out_size,
                 "# Chill Vandu Rev 2.0 - Mode 2 action\n"
-                "# ACTION=rickroll or backup_demo.  backup_demo requires\n"
-                "# AUTHORIZED=1 and generates the Windows helper scripts\n"
-                "# scripts under /chill_vandu/host on the microSD card.\n"
+                "# ACTION=rickroll, backup_demo or browser_type.\n"
+                "# browser_type opens URL, waits, types MESSAGE and optionally\n"
+                "# presses Enter.  backup_demo requires AUTHORIZED=1 and\n"
+                "# generates Windows helper scripts under /chill_vandu/host.\n"
                 "ENABLED=%d\n"
                 "ACTION=%s\n"
                 "URL=%s\n"
+                "MESSAGE=%s\n"
                 "OPEN_BROWSER=%d\n"
+                "PRESS_ENTER=%d\n"
                 "SOURCE_DIR=%s\n"
                 "DEST_DIR=%s\n"
                 "FILES=%s\n"
@@ -704,7 +736,8 @@ static int format_file(config_section_t section, const chill_config_t *cfg,
                 "OPEN_DELAY_MS=%u\n",
                 cfg->mode2.enabled ? 1 : 0,
                 config_mode2_action_name(cfg->mode2.action), cfg->mode2.url,
-                cfg->mode2.open_browser ? 1 : 0, cfg->mode2.source_dir,
+                cfg->mode2.message, cfg->mode2.open_browser ? 1 : 0,
+                cfg->mode2.press_enter ? 1 : 0, cfg->mode2.source_dir,
                 cfg->mode2.dest_dir, cfg->mode2.files,
                 cfg->mode2.authorized ? 1 : 0,
                 (unsigned)cfg->mode2.delay_ms,
@@ -1045,6 +1078,12 @@ bool config_validate(const chill_config_t *cfg, char *err, size_t errlen) {
     }
     if (!valid_url(cfg->mode2.url)) {
         set_err(err, errlen, "MODE2 URL invalid");
+        return false;
+    }
+    if (!printable_ascii(cfg->mode2.message) ||
+        strlen(cfg->mode2.message) == 0 ||
+        strlen(cfg->mode2.message) > CFG_MODE2_MESSAGE_MAX) {
+        set_err(err, errlen, "MODE2 MESSAGE invalid");
         return false;
     }
     if (!valid_source_dir(cfg->mode2.source_dir)) {

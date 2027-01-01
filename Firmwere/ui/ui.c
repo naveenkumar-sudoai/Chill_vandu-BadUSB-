@@ -127,6 +127,29 @@ static bool arm_selected_mode(uint32_t now_ms) {
     return true;
 }
 
+bool ui_auto_start_mode2(uint32_t now_ms) {
+    if (s_state != UI_SAFE_IDLE) {
+        return false;
+    }
+    if (!g_config.mode2.enabled ||
+        g_config.mode2.action != MODE2_ACTION_BROWSER_TYPE) {
+        return false;
+    }
+
+    s_selected = BUTTON_MODE2;
+    s_select_deadline_ms = 0;
+    if (!mode2_start()) {
+        logging_log('W', "Mode 2 auto-start failed");
+        set_alert(LED_ERROR_ACTION, 2500u, now_ms);
+        enter_safe_idle();
+        return false;
+    }
+
+    s_state = UI_EXECUTING;
+    logging_log('I', "Mode 2 auto-started: browser_type");
+    return true;
+}
+
 static void handle_button_event(button_id_t id, button_event_t event,
                                 uint32_t now_ms) {
     switch (s_state) {

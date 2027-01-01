@@ -20,6 +20,7 @@ extern "C" {
 
 #define CFG_MODE1_MESSAGE_MAX  192
 #define CFG_MODE2_URL_MAX      255
+#define CFG_MODE2_MESSAGE_MAX  192
 #define CFG_MODE2_SOURCE_MAX   160
 #define CFG_MODE2_DEST_MAX     128
 #define CFG_MODE2_FILES_MAX    255
@@ -34,6 +35,7 @@ typedef enum {
 typedef enum {
     MODE2_ACTION_RICKROLL = 0,
     MODE2_ACTION_BACKUP_DEMO,
+    MODE2_ACTION_BROWSER_TYPE,
 } mode2_action_t;
 
 typedef struct {
@@ -48,7 +50,9 @@ typedef struct {
     bool enabled;
     mode2_action_t action;
     char url[CFG_MODE2_URL_MAX + 1];
+    char message[CFG_MODE2_MESSAGE_MAX + 1];
     bool open_browser;
+    bool press_enter;
     char source_dir[CFG_MODE2_SOURCE_MAX + 1];
     char dest_dir[CFG_MODE2_DEST_MAX + 1];
     char files[CFG_MODE2_FILES_MAX + 1];

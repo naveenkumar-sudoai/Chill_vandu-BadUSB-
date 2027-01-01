@@ -18,6 +18,38 @@ The board runs **one unified C/C++ firmware** with **two action/demo modes + one
 - [ ] Receive assembled boards
 - [ ] Hardware bring-up & validation
 
+## 📸 Showcase Visuals, Analysis & Animations
+
+Full engineering dossier: **[Chill_Vandu_Rev2_Engineering_Report.pdf](docs/Chill_Vandu_Rev2_Engineering_Report.pdf)** (hardware stackup, pinout card, `ngspice-47` plots, BOM, errata & first-article bring-up checklist).
+
+### Studio Renders & Pinout Card
+| Front / Back Floating Showcase (Blender 5.2.6 Cycles) | Hardware Pinout & Quick Reference |
+|---|---|
+| ![Dual Studio Render](docs/assets/renders/hero_dual_studio.png) | ![Pinout Quick Reference](docs/assets/renders/pinout_quickref_card.png) |
+
+| Top / Front Hero | Bottom / Back Hero |
+|---|---|
+| ![Front Studio Render](docs/assets/renders/hero_front_studio.png) | ![Back Studio Render](docs/assets/renders/hero_back_studio.png) |
+
+### Engineering Graphs (`ngspice-47` + Exact PCB Geometry)
+* **USB Differential-Pair, QSPI & microSD Length Matching:** ![USB & Bus Length Matching](docs/assets/plots/01_usb_bus_matching.png)
+* **3.3 V PDN Decoupling Impedance Sweep (`ngspice-47` AC):** ![PDN Impedance](docs/assets/plots/02_ngspice_pdn_impedance.png)
+* **USB 27 Ω Series Termination Transient (`ngspice-47`):** ![USB Termination](docs/assets/plots/03_ngspice_usb_termination.png)
+* **LDO Thermal Budget & Active-Low LED Drive Sweep (`ngspice-47` DC):** ![Power & LEDs](docs/assets/plots/04_power_ldo_leds.png)
+* **Rev 1 (`compact`) vs Rev 2.0 Routing & Via Breakdown:** ![PCB Metrics](docs/assets/plots/05_pcb_metrics_rev1_vs_rev2.png)
+* **16 MiB QSPI Flash Partition Map & Bandwidth Hierarchy:** ![Flash Map](docs/assets/plots/06_firmware_flash_map.png)
+
+### Manim Engineering Animations (1080p MP4)
+* **[USBSignalFlow.mp4](docs/assets/videos/USBSignalFlow.mp4)** — USB-A → `USBLC6-2SC6` ESD → 27 Ω termination → RP2040 differential pair signal chain with live `ngspice-47` overshoot comparison
+* **[ArchitectureAndModes.mp4](docs/assets/videos/ArchitectureAndModes.mp4)** — Power tree, decoupling bank, W25Q128/microSD storage stack & unified 3-mode state machine
+
+### Reproducible Scripts & Netlists
+* `docs/sim/*.cir` / `*.dat` — `ngspice-47` PDN, USB termination & LED sweep netlists
+* `docs/scripts/generate_plots.py` — Matplotlib/NumPy plot generator (PNG + SVG)
+* `docs/scripts/manim_scenes.py` — Manim CE 0.22.1 animations
+* `docs/scripts/blender_showcase.py` — Blender Cycles GLB studio renderer
+* `docs/scripts/build_report.py` — WeasyPrint PDF report & pinout card builder
+
 ## 🛠️ Technical Specifications
 
 ### Core & Power
@@ -70,11 +102,11 @@ Built in **C/C++ using the RP2040 Pico SDK + TinyUSB + FatFS** (CMake-buildable)
 | Mode | Button | GPIO | LED | Behavior |
 |---|---|---|---|---|
 | **Mode 1 — Action A** | `SW2` | GPIO20 | 🔴 Red (GPIO26) | Types configurable HID demonstration message (e.g. `You are hacked!`) with configurable delay/WPM. Non-destructive. |
-| **Mode 2 — Action B** | `SW4` | GPIO19 | 🔵 Blue (GPIO25) | Runs second configured action: browser/Rickroll URL demo **or** authorized test-directory backup demo to microSD. |
+| **Mode 2 — Action B** | `SW4` | GPIO19 | 🔵 Blue (GPIO25) | Runs second configured action: browse to a configured URL, open a page and type a configured message (`browser_type`), or run the authorized test-directory backup demo. |
 | **Mode 3 — Editor / Programmer** | `SW3` | GPIO18 | 🟢 Green (GPIO24) | **Safe mode.** HID typing disabled. Exposes USB Mass Storage (MSC) config drive + optional CDC Serial CLI so you can edit configs from a PC without reflashing. |
 
 ### USB Coexistence
-* Composite USB device (**HID Keyboard + Mass Storage + optional CDC Serial**) enumerated cleanly from boot.
+* Composite USB: **HID keyboard + CDC serial** are always present; **Mass Storage** is added only in Mode 3 or the authorized backup demo, followed by a clean re-enumeration.
 * HID keystroke injection stays silent/disabled in **Safe Idle** and **Mode 3 (Editor)** — zero risk of accidental typing while editing files.
 
 ### Button / LED State Machine
@@ -112,12 +144,21 @@ OPEN_EDITOR=1
 **Example `mode2.txt`:**
 ```ini
 ENABLED=1
-ACTION=rickroll            # or backup_demo
-URL=https://www.youtube.com/watch?v=dQw4w9WgXcQ
+ACTION=browser_type        # rickroll, backup_demo, or browser_type
+URL=https://chatgpt.com/
+MESSAGE=Hello from Chill Vandu
+OPEN_BROWSER=1
+PRESS_ENTER=1
 SOURCE_DIR=C:\TestDocs
 DEST_DIR=/chill_vandu/backups
 DELAY_MS=15
 ```
+
+For `browser_type`, set `URL` to the page (for example
+`https://chatgpt.com/`), set `MESSAGE` to the text to type, and set
+`PRESS_ENTER=1` to submit it.  `HOST_OS` in `system.txt` selects the
+Windows, macOS, or Linux launch sequence.  The page must focus its own text
+input after loading; the firmware does not click.
 
 ## 🚀 How to Use
 
@@ -141,6 +182,103 @@ DELAY_MS=15
 
 ### 4. Reset
 * Press **`SW1` (`RUN`)** to hardware-reset the RP2040, or simply unplug/replug. Cold boot always returns to Safe Idle.
+
+## 🤖 AI Setup & Flash Prompt
+
+Copy the prompt below into a coding AI agent that has terminal access to the
+machine with the board attached.  It is self-contained: it can identify the
+board, prepare the repository, build the production firmware, flash it through
+the RP2040 ROM bootloader, and verify the result.
+
+```text
+You are an engineering assistant helping me set up and flash a Chill Vandu
+Rev 2.0 RP2040 board. Work carefully, verify each step, and report what you
+observe.
+
+BOARD CONTEXT
+- Board: Chill Vandu Rev 2.0, RP2040, direct USB-A male connector,
+  16 MiB W25Q128 QSPI flash, microSD socket, three mode buttons, three
+  active-low status LEDs, SWD pads.
+- Mode buttons: SW2 = Mode 1, SW4 = Mode 2, SW3 = Mode 3 (Editor).
+- System buttons: SW1 = RUN reset, BOOTSEL1 = ROM bootloader select.
+- Production firmware: C, Pico SDK 2.3.1, TinyUSB 0.18, FatFs R0.15.
+- Repository: https://github.com/naveenkumar-sudoai/Chill_vandu-BadUSB-.git
+  (default branch main).
+- Firmware directory: Firmwere/
+- Production flash image after building:
+  Firmwere/build/chill_vandu_firmware.uf2
+- Production behavior: cold boot always enters Safe Idle. No payload fires
+  automatically. Mode 3 exposes /chill_vandu/config as a temporary USB drive.
+- Do not use or flash any bench/autoplay test image unless I explicitly ask.
+
+The build scripts are developed and tested on Fedora Linux. On another host,
+use the same Pico SDK CMake project and ARM toolchain; adapt USB mount paths
+and serial device names to that operating system.
+
+TASK
+1. Check whether the board is already in the RP2040 ROM bootloader:
+   - USB VID/PID should be 2e8a:0003.
+   - A FAT volume labelled RPI-RP2 should be present.
+   If it is not present, stop and tell me to hold BOOTSEL1, tap SW1/RUN (or
+   unplug and replug while holding BOOTSEL1), and wait for RPI-RP2. Do not
+   continue until RPI-RP2 is visible.
+
+2. Obtain the repository if it is not already present:
+   git clone https://github.com/naveenkumar-sudoai/Chill_vandu-BadUSB-.git
+   cd Chill_vandu-BadUSB-
+   If the repository is already present, use that checkout and check its
+   status before changing anything. Do not overwrite user work.
+
+3. Build the production firmware from source:
+   cd Firmwere
+   ./tools/bootstrap.sh
+   # Run the next command only if arm-none-eabi-g++ is missing:
+   ./tools/setup_toolchain_fedora.sh
+   ./tools/build.sh
+   Confirm that Firmwere/build/chill_vandu_firmware.uf2 exists. Do not build
+   with CHILL_VANDU_AUTOPLAY_BROWSER_TYPE enabled for this task.
+
+4. Verify that the mounted volume is the RP2040 bootloader (label RPI-RP2)
+   and copy the production UF2 to the root of that volume:
+   cp Firmwere/build/chill_vandu_firmware.uf2 <RPI-RP2_MOUNT>/
+   sync
+   The board will disconnect from the bootloader and reboot automatically.
+
+5. Wait several seconds and verify the production device:
+   - USB VID/PID should be 1209:5a10.
+   - It should expose HID keyboard + CDC serial; no Mass Storage drive should
+     appear while it is in Safe Idle.
+   - On Linux, a CDC port such as /dev/ttyACM0 should appear.
+   If it does not appear, do not repeatedly reflash. Report the kernel USB
+   messages and ask me what the three LEDs are doing.
+
+6. Report:
+   - repository path and build result;
+   - RPI-RP2 mount used and flash result;
+   - enumeration result and CDC port;
+   - any warnings or errors.
+   Then give me the next-use instructions:
+   - short-press a mode button, then hold it about 1.5 seconds to arm;
+   - SW2 = Mode 1, SW4 = Mode 2, SW3 = Mode 3;
+   - Mode 3 exposes /chill_vandu/config; edit mode1.txt, mode2.txt, or
+     system.txt, eject the drive, then exit;
+   - Mode 2 supports ACTION=browser_type with URL, MESSAGE, OPEN_BROWSER=1,
+     PRESS_ENTER=1 and HOST_OS=windows or linux.
+
+CONSTRAINTS
+- Use only the production firmware for normal setup. Bench/autoplay builds
+  are separate and must not be flashed unless I explicitly request them.
+- Do not format the microSD card and do not modify its files unless I ask.
+- Do not change the KiCad project, README files, or repository history.
+- Do not commit or push anything unless I explicitly ask.
+- The board is for authorized demonstration and security testing on systems
+  I own or have permission to test.
+
+If the board fails enumeration, known hardware checks are the 12 MHz crystal
+X1 and C16/C17 solder joints, USB series resistors R11/R12, ESD device D1,
+the USB-A connector, and the 3V3/1V1 rails. Report the evidence before asking
+for a reflash.
+```
 
 ## ⚠️ Hardware Errata & Notes (Rev 2.0)
 * **Silkscreen typo on SWD pads:** Both leftmost (`TPSWD1`) and middle (`TPSWCLK1`) test pads are labeled `SWCLK_TP` on `F.SilkS`; leftmost is actually `SWDIO`.

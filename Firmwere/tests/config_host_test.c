@@ -117,6 +117,10 @@ static void test_defaults_and_seed(void) {
             "mode1 default message");
     require(config_get()->mode2.action == MODE2_ACTION_RICKROLL,
             "mode2 default action");
+    require(strcmp(config_get()->mode2.message, "Hello from Chill Vandu") == 0,
+            "mode2 default message");
+    require(config_get()->mode2.press_enter == true,
+            "mode2 default press-enter");
     require(config_get()->system.host_os == HOST_OS_WINDOWS,
             "system default host OS");
 
@@ -160,6 +164,14 @@ static void test_apply_and_save(void) {
     require(config_apply(CONFIG_SECTION_MODE2, "FILES",
                          " test1.txt , second file.txt ", NULL, 0),
             "apply normalized FILES list");
+    require(config_apply(CONFIG_SECTION_MODE2, "ACTION", "browser_type",
+                         NULL, 0),
+            "apply MODE2 browser_type");
+    require(config_apply(CONFIG_SECTION_MODE2, "MESSAGE", "Chat test", NULL,
+                         0),
+            "apply MODE2 MESSAGE");
+    require(config_apply(CONFIG_SECTION_MODE2, "PRESS_ENTER", "0", NULL, 0),
+            "apply MODE2 PRESS_ENTER");
     require(strcmp(config_get()->mode2.files, "test1.txt,second file.txt") == 0,
             "FILES list normalized");
     require(config_apply(CONFIG_SECTION_SYSTEM, "HOST_OS", "macos", NULL, 0),
@@ -183,6 +195,12 @@ static void test_apply_and_save(void) {
     require(strcmp(config_get()->mode2.files,
                    "test1.txt,second file.txt") == 0,
             "MODE2 FILES persisted normalized");
+    require(config_get()->mode2.action == MODE2_ACTION_BROWSER_TYPE,
+            "MODE2 browser_type persisted");
+    require(strcmp(config_get()->mode2.message, "Chat test") == 0,
+            "MODE2 MESSAGE persisted");
+    require(config_get()->mode2.press_enter == false,
+            "MODE2 PRESS_ENTER persisted");
     require(config_get()->system.host_os == HOST_OS_MACOS,
             "SYSTEM HOST_OS persisted");
 }

@@ -29,7 +29,7 @@ typedef enum {
 } m2_state_t;
 
 static hid_player_t s_player;
-static hid_step_t s_steps[10];
+static hid_step_t s_steps[20];
 static size_t s_step_count;
 static bool s_running;
 static bool s_backup;
@@ -228,9 +228,13 @@ static void set_stage(m2_state_t state, bool started, uint32_t now_ms) {
     s_stage_ms = now_ms;
 }
 
-static bool build_rickroll_steps(void) {
+static bool build_browser_steps(bool type_message) {
     const mode2_config_t *m = &g_config.mode2;
     size_t n = 0;
+
+    if (type_message && !m->open_browser) {
+        return false;
+    }
 
     if (g_config.system.host_os == HOST_OS_WINDOWS) {
         if (m->open_browser) {
@@ -246,6 +250,16 @@ static bool build_rickroll_steps(void) {
         if (m->open_browser) {
             s_steps[n++] = (hid_step_t){.type = HID_STEP_KEY,
                                         .keycode = HID_KEY_ENTER};
+        }
+        if (type_message) {
+            s_steps[n++] = (hid_step_t){.type = HID_STEP_WAIT,
+                                        .wait_ms = m->open_delay_ms};
+            s_steps[n++] = (hid_step_t){.type = HID_STEP_TEXT,
+                                        .text = m->message};
+            if (m->press_enter) {
+                s_steps[n++] = (hid_step_t){.type = HID_STEP_KEY,
+                                            .keycode = HID_KEY_ENTER};
+            }
         }
     } else if (g_config.system.host_os == HOST_OS_MACOS) {
         if (m->open_browser) {
@@ -274,6 +288,16 @@ static bool build_rickroll_steps(void) {
             s_steps[n++] = (hid_step_t){.type = HID_STEP_KEY,
                                         .keycode = HID_KEY_ENTER};
         }
+        if (type_message) {
+            s_steps[n++] = (hid_step_t){.type = HID_STEP_WAIT,
+                                        .wait_ms = m->open_delay_ms};
+            s_steps[n++] = (hid_step_t){.type = HID_STEP_TEXT,
+                                        .text = m->message};
+            if (m->press_enter) {
+                s_steps[n++] = (hid_step_t){.type = HID_STEP_KEY,
+                                            .keycode = HID_KEY_ENTER};
+            }
+        }
     } else {
         // Linux: xdg-open is the standard portable URL handler.  The URL is
         // double-quoted; config validation forbids embedded double quotes,
@@ -300,6 +324,14 @@ static bool build_rickroll_steps(void) {
         } else {
             s_steps[n++] =
                 (hid_step_t){.type = HID_STEP_TEXT, .text = m->url};
+        }
+        if (type_message) {
+            s_steps[n++] = (hid_step_t){.type = HID_STEP_TEXT,
+                                        .text = m->message};
+            if (m->press_enter) {
+                s_steps[n++] = (hid_step_t){.type = HID_STEP_KEY,
+                                            .keycode = HID_KEY_ENTER};
+            }
         }
     }
 
@@ -401,7 +433,12 @@ bool mode2_start(void) {
         return true;
     }
 
-    if (!build_rickroll_steps()) {
+    const bool browser_type = (m->action == MODE2_ACTION_BROWSER_TYPE);
+    if (browser_type && !m->open_browser) {
+        logging_log('E', "browser_type requires OPEN_BROWSER=1");
+        return false;
+    }
+    if (!build_browser_steps(browser_type)) {
         logging_log('E', "Mode 2 could not build the browser payload");
         return false;
     }
@@ -409,8 +446,13 @@ bool mode2_start(void) {
     s_running = true;
     s_backup = false;
     s_state = M2_STATE_RICKROLL;
-    logging_log('I', "Mode 2 armed: browser demo (%s)",
-                m->open_browser ? "open browser" : "type URL");
+    if (browser_type) {
+        logging_log('I', "Mode 2 armed: browser typing (%s)",
+                    m->press_enter ? "press Enter" : "leave in box");
+    } else {
+        logging_log('I', "Mode 2 armed: browser demo (%s)",
+                    m->open_browser ? "open browser" : "type URL");
+    }
     return true;
 }
 

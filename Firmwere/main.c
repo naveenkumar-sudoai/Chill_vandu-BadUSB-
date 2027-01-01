@@ -62,6 +62,29 @@ int main(void) {
     logging_boot_record(backend_label(storage_backend()), config_has_issue(),
                         watchdog_reset);
 
+#ifdef CHILL_VANDU_AUTOPLAY_BROWSER_TYPE
+    // Special auto-run test build: wait briefly for the host to enumerate,
+    // then auto-arm Mode 2 if it is configured as browser_type.  Holding SW3
+    // during power-up keeps the board in Safe Idle/Editor for configuration.
+    {
+        const bool editor_requested =
+            (gpio_get(BOARD_SW_MODE3_GPIO) == 0);
+        const uint32_t deadline =
+            to_ms_since_boot(get_absolute_time()) + 5000u;
+        while (!usb_is_mounted() &&
+               (int32_t)(deadline -
+                         to_ms_since_boot(get_absolute_time())) > 0) {
+            usb_task();
+            watchdog_update();
+            sleep_ms(20);
+        }
+        if (!editor_requested && usb_is_mounted()) {
+            (void)ui_auto_start_mode2(
+                to_ms_since_boot(get_absolute_time()));
+        }
+    }
+#endif
+
     for (;;) {
         const uint32_t now_ms =
             to_ms_since_boot(get_absolute_time());

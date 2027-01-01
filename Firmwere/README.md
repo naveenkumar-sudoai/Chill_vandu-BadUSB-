@@ -14,7 +14,7 @@ automatically, and the default actions are non-destructive.
 | Mode | Button | LED | Default action | Safety gates |
 |---|---|---|---|---|
 | 1 | SW2 / GPIO20 | Red / GPIO26 | Open Notepad (Windows) or TextEdit (macOS), type `MESSAGE` | Starts only after select + 1.5 s long press; Linux requires `OPEN_EDITOR=0` (pre-focused text field) |
-| 2 | SW4 / GPIO19 | Blue / GPIO25 | Browser demonstration: open a URL (default Rick Astley) | URL must be `http(s)://`; backup variant requires `AUTHORIZED=1`, Windows, and an explicit file allowlist |
+| 2 | SW4 / GPIO19 | Blue / GPIO25 | Browser demo: open a URL, or `browser_type` which opens a URL and types `MESSAGE` | URL must be `http(s)://`; `browser_type` requires `OPEN_BROWSER=1`; backup variant requires `AUTHORIZED=1`, Windows, and an explicit file allowlist |
 | 3 | SW3 / GPIO18 | Green / GPIO24 | Editor/Programmer: expose the config volume over USB MSC, HID silent | Always HID-safe; short press exits to Safe Idle |
 
 Short-press a mode button to select it.  Long-press the selected button for
@@ -70,6 +70,20 @@ Artifacts:
 * `build/chill_vandu_firmware.uf2` — drag-and-drop flash image
 * `build/chill_vandu_firmware.elf` — SWD/debug image
 * `build/chill_vandu_firmware.bin` / `.hex`
+
+Optional auto-run browser-type test build:
+
+```bash
+cmake -S . -B build-autoplay -G Ninja \
+  -DPICO_SDK_PATH="$PWD/.deps/pico-sdk" \
+  -DPICO_TOOLCHAIN_PATH="$PWD/.deps/toolchain" \
+  -DCHILL_VANDU_AUTOPLAY_BROWSER_TYPE=ON
+cmake --build build-autoplay -j
+```
+
+That build arms Mode 2 automatically on boot when `mode2.txt` has
+`ACTION=browser_type`.  Hold SW3 during power-up to skip the auto-run and use
+Mode 3 to edit the files.  The normal build never auto-fires.
 
 Flash with the ROM bootloader: hold `BOOTSEL1` while powering/plugging USB,
 then copy the `.uf2` to the `RPI-RP2` mass-storage device.  `SW1` is the RUN
@@ -154,6 +168,11 @@ field.  No shell command is deliberately launched.
 **Mode 2 `rickroll`** opens an `http(s)` URL via the OS launcher or types it
 into the focused address bar.  The URL is validated to start with
 `http://`/`https://` and to avoid command-unsafe characters.
+
+**Mode 2 `browser_type`** opens the URL, waits `OPEN_DELAY_MS`, types
+`MESSAGE` with the US HID layout, and presses Enter when `PRESS_ENTER=1`.
+It requires `OPEN_BROWSER=1` and works with `HOST_OS=windows`,
+`HOST_OS=macos` and `HOST_OS=linux`.
 
 **Mode 2 `backup_demo`** is a Windows-only authorized demonstration.  It
 requires `AUTHORIZED=1`; copies only the comma-separated allowlist in
