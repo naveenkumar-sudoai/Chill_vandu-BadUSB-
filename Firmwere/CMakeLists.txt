@@ -27,7 +27,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 pico_sdk_init()
 
 option(CHILL_VANDU_SIMPLE_BROWSER
-       "Minimal two-button browser firmware (SW2=run, SW4=config)" OFF)
+       "Minimal three-button firmware (SW2=ChatGPT, SW4=PDF copy, SW3=config)"
+       OFF)
 if(CHILL_VANDU_SIMPLE_BROWSER)
     set(CHILL_VANDU_MAIN_SOURCE simple_browser_main.c)
 else()
