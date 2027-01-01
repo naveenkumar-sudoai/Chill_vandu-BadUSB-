@@ -2,8 +2,9 @@
  * Minimal browser-only firmware for the Chill Vandu Rev 2.0 board.
  *
  * Button map:
- *   SW2 / GPIO20  - execute Mode 2 browser action
- *   SW4 / GPIO19  - enter/exit the config drive (Mode 3 editor)
+ *   SW2 / GPIO20  - open the configured browser page, type MESSAGE, Enter
+ *   SW4 / GPIO19  - copy all PDFs from the host Documents folder to microSD
+ *   SW3 / GPIO18  - enter/exit the config drive (Mode 3 editor)
  *
  * It intentionally has no Mode 1, no 3-mode selection state machine and no
  * automatic firing.  USB is initialized before storage so the device
@@ -92,7 +93,7 @@ int main(void) {
             }
 
             if (id == BUTTON_MODE1) {
-                // SW2 / GPIO20: execute the configured browser action.
+                // SW2 / GPIO20: ChatGPT/browser typing action.
                 if (editing) {
                     continue;
                 }
@@ -100,8 +101,10 @@ int main(void) {
                     mode2_cancel();
                     running = false;
                     led_set_off();
-                } else if (g_config.mode2.enabled &&
-                           g_config.mode2.action != MODE2_ACTION_BACKUP_DEMO) {
+                } else if (g_config.mode2.enabled) {
+                    g_config.mode2.action = MODE2_ACTION_BROWSER_TYPE;
+                    g_config.mode2.open_browser = true;
+                    g_config.mode2.press_enter = true;
                     if (mode2_start()) {
                         running = true;
                         led_set_solid(LED_BLUE);
@@ -111,7 +114,23 @@ int main(void) {
                     }
                 }
             } else if (id == BUTTON_MODE2) {
-                // SW4 / GPIO19: toggle the config drive.
+                // SW4 / GPIO19: copy all PDFs from Documents to the SD card.
+                if (editing || running) {
+                    continue;
+                }
+                if (!g_config.mode2.enabled) {
+                    continue;
+                }
+                g_config.mode2.action = MODE2_ACTION_COPY_PDFS;
+                if (mode2_start()) {
+                    running = true;
+                    led_set_solid(LED_BLUE);
+                } else {
+                    logging_log('E', "PDF copy action could not start");
+                    led_set_error(LED_ERROR_ACTION);
+                }
+            } else if (id == BUTTON_MODE3) {
+                // SW3 / GPIO18: toggle the config drive.
                 if (running) {
                     continue;
                 }

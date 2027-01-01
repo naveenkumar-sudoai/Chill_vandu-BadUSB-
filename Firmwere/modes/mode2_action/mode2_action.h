@@ -10,8 +10,8 @@
 extern "C" {
 #endif
 
-// Start Mode 2.  Supports ACTION=rickroll (browser demo) and
-// ACTION=backup_demo (Windows authorized test-file backup to microSD).
+// Start Mode 2.  Supports ACTION=rickroll, browser_type, backup_demo and
+// copy_pdfs (authorized PDF copy from the host Documents folder to microSD).
 bool mode2_start(void);
 
 action_result_t mode2_task(uint32_t now_ms);

@@ -36,6 +36,7 @@ typedef enum {
     MODE2_ACTION_RICKROLL = 0,
     MODE2_ACTION_BACKUP_DEMO,
     MODE2_ACTION_BROWSER_TYPE,
+    MODE2_ACTION_COPY_PDFS,
 } mode2_action_t;
 
 typedef struct {

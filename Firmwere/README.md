@@ -14,7 +14,7 @@ automatically, and the default actions are non-destructive.
 | Mode | Button | LED | Default action | Safety gates |
 |---|---|---|---|---|
 | 1 | SW2 / GPIO20 | Red / GPIO26 | Open Notepad (Windows) or TextEdit (macOS), type `MESSAGE` | Starts only after select + 1.5 s long press; Linux requires `OPEN_EDITOR=0` (pre-focused text field) |
-| 2 | SW4 / GPIO19 | Blue / GPIO25 | Browser demo: open a URL, or `browser_type` which opens a URL and types `MESSAGE` | URL must be `http(s)://`; `browser_type` requires `OPEN_BROWSER=1`; backup variant requires `AUTHORIZED=1`, Windows, and an explicit file allowlist |
+| 2 | SW4 / GPIO19 | Blue / GPIO25 | Browser demo: open a URL, type a configured message (`browser_type`), or copy PDFs from Documents to microSD (`copy_pdfs`) | URL must be `http(s)://`; `browser_type` requires `OPEN_BROWSER=1`; `copy_pdfs` requires a microSD card and `AUTHORIZED=1`; backup variant requires `AUTHORIZED=1`, Windows, and an explicit file allowlist |
 | 3 | SW3 / GPIO18 | Green / GPIO24 | Editor/Programmer: expose the config volume over USB MSC, HID silent | Always HID-safe; short press exits to Safe Idle |
 
 Short-press a mode button to select it.  Long-press the selected button for
@@ -85,7 +85,7 @@ That build arms Mode 2 automatically on boot when `mode2.txt` has
 `ACTION=browser_type`.  Hold SW3 during power-up to skip the auto-run and use
 Mode 3 to edit the files.  The normal build never auto-fires.
 
-Minimal two-button browser build:
+Minimal three-button browser/PDF build:
 
 ```bash
 cmake -S . -B build-simple -G Ninja \
@@ -97,11 +97,20 @@ cmake --build build-simple -j
 
 This build has no Mode 1 and no three-mode selection state machine:
 
-* **SW2 / GPIO20** executes the configured Mode 2 browser action.
-* **SW4 / GPIO19** enters/exits the Mode 3 config drive.
-* USB is initialized before storage so the device enumerates reliably.
+* **SW2 / GPIO20** opens the configured page, types `MESSAGE`, and presses
+  Enter.
+* **SW4 / GPIO19** copies every PDF from the host Documents folder to the
+  inserted microSD card.
+* **SW3 / GPIO18** enters/exits the Mode 3 config/card-reader drive.
+* USB is initialized before storage and the MSC interface is always present,
+  so entering/exiting config does not reconnect the USB device.
 * It never auto-fires.  `system.txt` and `mode2.txt` are edited through the
-  GPIO19 config drive as usual.
+  GPIO18 config drive as usual.
+
+The PDF copy action requires `HOST_OS=windows` or `HOST_OS=linux`, a mounted
+microSD card, and `AUTHORIZED=1`.  It writes a helper script to the card,
+opens the host Documents folder, copies every `*.pdf` recursively into
+`/chill_vandu/backups/pdfs-<timestamp>/`, and opens the destination folder.
 
 Flash with the ROM bootloader: hold `BOOTSEL1` while powering/plugging USB,
 then copy the `.uf2` to the `RPI-RP2` mass-storage device.  `SW1` is the RUN

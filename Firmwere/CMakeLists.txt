@@ -112,6 +112,11 @@ target_compile_definitions(chill_vandu_firmware PRIVATE
     PICO_RP2040_USB_DEVICE_ENUMERATION_FIX=0
 )
 
+if(CHILL_VANDU_SIMPLE_BROWSER)
+    target_compile_definitions(chill_vandu_firmware PRIVATE
+        CHILL_VANDU_ALWAYS_MSC=1)
+endif()
+
 pico_add_extra_outputs(chill_vandu_firmware)
 
 # Keep the firmware clear of the QSPI fallback-config region.

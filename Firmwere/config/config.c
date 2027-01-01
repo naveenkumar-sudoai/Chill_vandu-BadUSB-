@@ -411,6 +411,8 @@ const char *config_mode2_action_name(mode2_action_t action) {
             return "backup_demo";
         case MODE2_ACTION_BROWSER_TYPE:
             return "browser_type";
+        case MODE2_ACTION_COPY_PDFS:
+            return "copy_pdfs";
     }
     return "rickroll";
 }
@@ -497,8 +499,13 @@ static bool apply_mode2(chill_config_t *cfg, const char *key,
             cfg->mode2.action = MODE2_ACTION_BROWSER_TYPE;
             return true;
         }
+        if (eq_ci(value, "copy_pdfs")) {
+            cfg->mode2.action = MODE2_ACTION_COPY_PDFS;
+            return true;
+        }
         set_err(err, errlen,
-                "ACTION must be rickroll, backup_demo or browser_type");
+                "ACTION must be rickroll, backup_demo, browser_type or "
+                "copy_pdfs");
         return false;
     }
     if (eq_ci(key, "URL")) {
@@ -718,7 +725,7 @@ static int format_file(config_section_t section, const chill_config_t *cfg,
             n = snprintf(
                 out, out_size,
                 "# Chill Vandu Rev 2.0 - Mode 2 action\n"
-                "# ACTION=rickroll, backup_demo or browser_type.\n"
+                "# ACTION=rickroll, backup_demo, browser_type or copy_pdfs.\n"
                 "# browser_type opens URL, waits, types MESSAGE and optionally\n"
                 "# presses Enter.  backup_demo requires AUTHORIZED=1 and\n"
                 "# generates Windows helper scripts under /chill_vandu/host.\n"

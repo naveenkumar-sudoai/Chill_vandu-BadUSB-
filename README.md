@@ -102,7 +102,7 @@ Built in **C/C++ using the RP2040 Pico SDK + TinyUSB + FatFS** (CMake-buildable)
 | Mode | Button | GPIO | LED | Behavior |
 |---|---|---|---|---|
 | **Mode 1 — Action A** | `SW2` | GPIO20 | 🔴 Red (GPIO26) | Types configurable HID demonstration message (e.g. `You are hacked!`) with configurable delay/WPM. Non-destructive. |
-| **Mode 2 — Action B** | `SW4` | GPIO19 | 🔵 Blue (GPIO25) | Runs second configured action: browse to a configured URL, open a page and type a configured message (`browser_type`), or run the authorized test-directory backup demo. |
+| **Mode 2 — Action B** | `SW4` | GPIO19 | 🔵 Blue (GPIO25) | Runs the configured action: browse to a URL, open a page and type a message (`browser_type`), copy PDFs from Documents to microSD (`copy_pdfs`), or run the authorized test-directory backup demo. |
 | **Mode 3 — Editor / Programmer** | `SW3` | GPIO18 | 🟢 Green (GPIO24) | **Safe mode.** HID typing disabled. Exposes USB Mass Storage (MSC) config drive + optional CDC Serial CLI so you can edit configs from a PC without reflashing. |
 
 ### USB Coexistence
@@ -264,7 +264,8 @@ TASK
    - Mode 3 exposes /chill_vandu/config; edit mode1.txt, mode2.txt, or
      system.txt, eject the drive, then exit;
    - Mode 2 supports ACTION=browser_type with URL, MESSAGE, OPEN_BROWSER=1,
-     PRESS_ENTER=1 and HOST_OS=windows or linux.
+     PRESS_ENTER=1 and HOST_OS=windows or linux, and ACTION=copy_pdfs with
+     HOST_OS=windows or linux, a mounted microSD card, and AUTHORIZED=1.
 
 CONSTRAINTS
 - Use only the production firmware for normal setup. Bench/autoplay builds
@@ -281,7 +282,7 @@ the USB-A connector, and the 3V3/1V1 rails. Report the evidence before asking
 for a reflash.
 ```
 
-### Minimal two-button browser build
+### Minimal three-button browser/PDF build
 
 For a simpler bench variant without Mode 1 or the three-mode selection state
 machine, build with:
@@ -294,8 +295,14 @@ cmake -S Firmwere -B Firmwere/build-simple -G Ninja \
 cmake --build Firmwere/build-simple -j
 ```
 
-In that build, **SW2 / GPIO20** executes the configured Mode 2 browser action
-and **SW4 / GPIO19** enters/exits the config drive. It never auto-fires.
+In that build:
+
+- **SW2 / GPIO20** opens the configured page, types `MESSAGE`, and presses Enter.
+- **SW4 / GPIO19** copies all PDFs from the host Documents folder to microSD.
+- **SW3 / GPIO18** enters/exits the config/card-reader drive.
+
+The MSC interface is always present in this variant, so entering/exiting
+config does not reconnect the USB device. It never auto-fires.
 
 ## ⚠️ Hardware Errata & Notes (Rev 2.0)
 * **Silkscreen typo on SWD pads:** Both leftmost (`TPSWD1`) and middle (`TPSWCLK1`) test pads are labeled `SWCLK_TP` on `F.SilkS`; leftmost is actually `SWDIO`.

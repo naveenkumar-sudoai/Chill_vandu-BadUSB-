@@ -32,7 +32,11 @@ bool usb_init(void) {
         return false;
     }
 
+#ifdef CHILL_VANDU_ALWAYS_MSC
+    g_usb_include_msc = true;
+#else
     g_usb_include_msc = false;
+#endif
     s_ready = true;
     s_reenumerate_pending = false;
     s_awaiting_mount = false;
@@ -54,6 +58,14 @@ void usb_reenumerate(void) {
 }
 
 void usb_set_msc_present(bool present) {
+#ifdef CHILL_VANDU_ALWAYS_MSC
+    // The minimal browser firmware keeps the MSC interface in the
+    // configuration so entering/exiting config does not reconnect USB.
+    // Media readiness is still controlled by storage_msc_begin/end().
+    (void)present;
+    g_usb_include_msc = true;
+    return;
+#endif
     if (g_usb_include_msc == present) {
         return;
     }

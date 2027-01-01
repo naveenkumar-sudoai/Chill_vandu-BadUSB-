@@ -80,7 +80,7 @@ OPEN_DELAY_MS=2500
 | Key | Default | Allowed |
 |---|---|---|
 | `ENABLED` | 1 | `0` or `1` |
-| `ACTION` | `rickroll` | `rickroll`, `backup_demo` or `browser_type` (case-insensitive) |
+| `ACTION` | `rickroll` | `rickroll`, `backup_demo`, `browser_type` or `copy_pdfs` (case-insensitive) |
 | `URL` | Rick Astley YouTube URL | length ≤255; must begin `http://` or `https://`; printable; no whitespace, `"`, `\`, backtick, `$` |
 | `MESSAGE` | `Hello from Chill Vandu` | 1–192 printable ASCII characters; used by `browser_type` |
 | `OPEN_BROWSER` | 1 | `0` or `1`; for `rickroll`, 1 opens/launches the browser, 0 types the URL into the focused address bar |
@@ -88,7 +88,7 @@ OPEN_DELAY_MS=2500
 | `SOURCE_DIR` | `C:\TestDocs` | length ≤160; safe path characters; no `..`; re-checked as absolute `X:\...` Windows path when backup is armed |
 | `DEST_DIR` | `/chill_vandu/backups` | must be under `/chill_vandu/backups`; safe path segments |
 | `FILES` | `test1.txt,test2.txt` | comma-separated base names; ≤16 files, each ≤64 chars; no path separators; no `..`; spaces around commas are normalized |
-| `AUTHORIZED` | 0 | must be `1` to arm `backup_demo` |
+| `AUTHORIZED` | 0 | must be `1` to arm `backup_demo` or `copy_pdfs` |
 | `DELAY_MS` | 15 | 1–2000 ms inter-key delay |
 | `OPEN_DELAY_MS` | 2500 | 100–10000 ms wait after launching the browser/application |
 
@@ -119,6 +119,21 @@ OPEN_DELAY_MS=10000
 
 The page must have its text composer focused; `browser_type` does not click.
 ChatGPT normally focuses its composer when the page loads.
+
+**`copy_pdfs` behavior**
+
+`copy_pdfs` is an authorized file-copy demonstration for Windows or Linux.
+It requires:
+
+* `HOST_OS=windows` or `HOST_OS=linux`
+* `AUTHORIZED=1`
+* a mounted microSD card
+
+The firmware writes a helper script to `/chill_vandu/host` on the card,
+exposes the card over USB MSC, waits for the host to mount it, and then types
+one short launcher command.  The helper copies every `*.pdf` recursively from
+the host Documents folder into `/chill_vandu/backups/pdfs-<timestamp>/`, opens
+the source and destination folders, and writes `copy.log`.
 
 **`backup_demo` authorization and files**
 

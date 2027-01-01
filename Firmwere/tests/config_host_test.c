@@ -304,6 +304,9 @@ static void test_metadata() {
     require(config_apply(CONFIG_SECTION_MODE2, "ACTION", "backup_demo",
                          NULL, 0),
             "mode2 backup_demo accepted in RAM");
+    require(config_apply(CONFIG_SECTION_MODE2, "ACTION", "copy_pdfs",
+                         NULL, 0),
+            "mode2 copy_pdfs accepted in RAM");
     require(config_apply(CONFIG_SECTION_MODE2, "AUTHORIZED", "1", NULL, 0),
             "mode2 AUTHORIZED accepted");
     require(config_apply(CONFIG_SECTION_SYSTEM, "HOST_OS", "windows", NULL, 0),
