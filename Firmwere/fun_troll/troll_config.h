@@ -29,7 +29,7 @@
 #define TROLL_TYPING_MAX_CHARS        20u
 #define TROLL_TYPING_KEY_DELAY_MS     18u
 
-// Include Win+L lock in the random action set.
-#define TROLL_ENABLE_LOCK             1
+// Do not include Win+L in the random action set.
+#define TROLL_ENABLE_LOCK             0
 
 #endif
