@@ -26,8 +26,16 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 pico_sdk_init()
 
+option(CHILL_VANDU_SIMPLE_BROWSER
+       "Minimal two-button browser firmware (SW2=run, SW4=config)" OFF)
+if(CHILL_VANDU_SIMPLE_BROWSER)
+    set(CHILL_VANDU_MAIN_SOURCE simple_browser_main.c)
+else()
+    set(CHILL_VANDU_MAIN_SOURCE main.c)
+endif()
+
 set(CHILL_VANDU_SOURCES
-    main.c
+    ${CHILL_VANDU_MAIN_SOURCE}
     board/board.c
     config/config.c
     logging/logging.c

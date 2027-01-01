@@ -85,6 +85,24 @@ That build arms Mode 2 automatically on boot when `mode2.txt` has
 `ACTION=browser_type`.  Hold SW3 during power-up to skip the auto-run and use
 Mode 3 to edit the files.  The normal build never auto-fires.
 
+Minimal two-button browser build:
+
+```bash
+cmake -S . -B build-simple -G Ninja \
+  -DPICO_SDK_PATH="$PWD/.deps/pico-sdk" \
+  -DPICO_TOOLCHAIN_PATH="$PWD/.deps/toolchain" \
+  -DCHILL_VANDU_SIMPLE_BROWSER=ON
+cmake --build build-simple -j
+```
+
+This build has no Mode 1 and no three-mode selection state machine:
+
+* **SW2 / GPIO20** executes the configured Mode 2 browser action.
+* **SW4 / GPIO19** enters/exits the Mode 3 config drive.
+* USB is initialized before storage so the device enumerates reliably.
+* It never auto-fires.  `system.txt` and `mode2.txt` are edited through the
+  GPIO19 config drive as usual.
+
 Flash with the ROM bootloader: hold `BOOTSEL1` while powering/plugging USB,
 then copy the `.uf2` to the `RPI-RP2` mass-storage device.  `SW1` is the RUN
 reset.  The config region is reserved in the last 4 MiB of the 16 MiB QSPI

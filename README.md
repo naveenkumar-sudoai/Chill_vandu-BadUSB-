@@ -281,6 +281,22 @@ the USB-A connector, and the 3V3/1V1 rails. Report the evidence before asking
 for a reflash.
 ```
 
+### Minimal two-button browser build
+
+For a simpler bench variant without Mode 1 or the three-mode selection state
+machine, build with:
+
+```bash
+cmake -S Firmwere -B Firmwere/build-simple -G Ninja \
+  -DPICO_SDK_PATH="$PWD/Firmwere/.deps/pico-sdk" \
+  -DPICO_TOOLCHAIN_PATH="$PWD/Firmwere/.deps/toolchain" \
+  -DCHILL_VANDU_SIMPLE_BROWSER=ON
+cmake --build Firmwere/build-simple -j
+```
+
+In that build, **SW2 / GPIO20** executes the configured Mode 2 browser action
+and **SW4 / GPIO19** enters/exits the config drive. It never auto-fires.
+
 ## ⚠️ Hardware Errata & Notes (Rev 2.0)
 * **Silkscreen typo on SWD pads:** Both leftmost (`TPSWD1`) and middle (`TPSWCLK1`) test pads are labeled `SWCLK_TP` on `F.SilkS`; leftmost is actually `SWDIO`.
 * **LED package mismatch:** `LEDGREEN1` is **0805** while Red/Blue are **0603** — account for this in assembly/pick-and-place.
