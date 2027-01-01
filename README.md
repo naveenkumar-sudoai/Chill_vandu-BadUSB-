@@ -164,24 +164,24 @@ input after loading; the firmware does not click.
 
 ### 1. Edit Settings (Mode 3 — Green / Editor)
 1. Plug the board into your PC via USB-A.
-2. **Short-press `SW3` (Green)** → Green LED lights up.
-3. **Long-press (~1.5 s) `SW3`** → enters Editor Mode (HID disabled).
+2. **Short-press `SW3` / GPIO18 (Green)** → Green LED lights up.
+3. **Long-press (~1.5 s) `SW3` / GPIO18** → enters Editor Mode (HID disabled).
 4. A USB drive appears on your PC containing `/chill_vandu/config/...`.
 5. Edit `mode1.txt`, `mode2.txt`, or `system.txt` in any text editor, save, and safely eject the drive.
 
 ### 2. Select & Run an Action Mode
-1. **Short-press `SW2` (Red)** for Mode 1 or **`SW4` (Blue)** for Mode 2 → matching LED lights up.
+1. **Short-press `SW2` / GPIO20 (Red)** for Mode 1 or **`SW4` / GPIO19 (Blue)** for Mode 2 → matching LED lights up.
 2. **Long-press (~1.5 s)** the selected button to arm and execute.
 3. To cancel before execution, short-press another button or wait for timeout.
 
 ### 3. Firmware Update (BOOTSEL / UF2)
 1. Unplug the board.
-2. Hold **`BOOTSEL1`** while plugging into USB → RP2040 ROM bootloader mounts as `RPI-RP2`.
+2. Hold **`BOOTSEL1` / GPIO0** while plugging into USB → RP2040 ROM bootloader mounts as `RPI-RP2`.
 3. Drag-and-drop the new `.uf2` firmware file onto the `RPI-RP2` drive.
 4. Board reboots automatically into the updated firmware.
 
 ### 4. Reset
-* Press **`SW1` (`RUN`)** to hardware-reset the RP2040, or simply unplug/replug. Cold boot always returns to Safe Idle.
+* Press **`SW1` (`RUN`, RP2040 pin 26)** to hardware-reset the RP2040, or simply unplug/replug. Cold boot always returns to Safe Idle.
 
 ## 🤖 AI Setup & Flash Prompt
 
@@ -199,8 +199,9 @@ BOARD CONTEXT
 - Board: Chill Vandu Rev 2.0, RP2040, direct USB-A male connector,
   16 MiB W25Q128 QSPI flash, microSD socket, three mode buttons, three
   active-low status LEDs, SWD pads.
-- Mode buttons: SW2 = Mode 1, SW4 = Mode 2, SW3 = Mode 3 (Editor).
-- System buttons: SW1 = RUN reset, BOOTSEL1 = ROM bootloader select.
+- Mode buttons: SW2 / GPIO20 = Mode 1, SW4 / GPIO19 = Mode 2,
+  SW3 / GPIO18 = Mode 3 (Editor).
+- System buttons: SW1 / RUN reset, BOOTSEL1 / GPIO0 = ROM bootloader select.
 - Production firmware: C, Pico SDK 2.3.1, TinyUSB 0.18, FatFs R0.15.
 - Repository: https://github.com/naveenkumar-sudoai/Chill_vandu-BadUSB-.git
   (default branch main).
@@ -259,7 +260,7 @@ TASK
    - any warnings or errors.
    Then give me the next-use instructions:
    - short-press a mode button, then hold it about 1.5 seconds to arm;
-   - SW2 = Mode 1, SW4 = Mode 2, SW3 = Mode 3;
+   - SW2 / GPIO20 = Mode 1, SW4 / GPIO19 = Mode 2, SW3 / GPIO18 = Mode 3;
    - Mode 3 exposes /chill_vandu/config; edit mode1.txt, mode2.txt, or
      system.txt, eject the drive, then exit;
    - Mode 2 supports ACTION=browser_type with URL, MESSAGE, OPEN_BROWSER=1,
