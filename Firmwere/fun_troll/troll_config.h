@@ -18,8 +18,8 @@
 #define TROLL_ACTION_INTERVAL_MS      10000u
 #define TROLL_ACTION_JITTER_MS        5000u
 
-// The demo stops by itself after this time 0u = run until stopped.
-#define TROLL_RUN_LIMIT_MS            300000u
+// The demo runs until GPIO20 is pressed again or the board is unplugged.
+#define TROLL_RUN_LIMIT_MS            0u
 
 // Mouse action duration and report interval.
 #define TROLL_MOUSE_DURATION_MS       1500u
@@ -29,8 +29,7 @@
 #define TROLL_TYPING_MAX_CHARS        20u
 #define TROLL_TYPING_KEY_DELAY_MS     18u
 
-// Optional Win+L lock action.  Keep disabled by default because the user
-// must be able to get back into the guest session.
-#define TROLL_ENABLE_LOCK             0
+// Include Win+L lock in the random action set.
+#define TROLL_ENABLE_LOCK             1
 
 #endif
