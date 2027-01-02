@@ -62,7 +62,7 @@ static uint8_t const desc_configuration[] = {
     TUD_HID_DESCRIPTOR(ITF_NUM_HID_KEYBOARD, 0, HID_ITF_PROTOCOL_KEYBOARD,
                        sizeof(desc_hid_report_keyboard), EPNUM_HID_KEYBOARD,
                        CFG_TUD_HID_EP_BUFSIZE, 1),
-    TUD_HID_DESCRIPTOR(ITF_NUM_HID_MOUSE, 0, HID_ITF_PROTOCOL_MOUSE,
+    TUD_HID_DESCRIPTOR(ITF_NUM_HID_MOUSE, 0, HID_ITF_PROTOCOL_NONE,
                        sizeof(desc_hid_report_mouse), EPNUM_HID_MOUSE,
                        CFG_TUD_HID_EP_BUFSIZE, 1),
 };

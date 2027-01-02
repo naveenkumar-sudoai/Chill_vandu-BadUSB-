@@ -84,11 +84,21 @@ uint8_t hid_keyboard_leds(void) {
 uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id,
                                hid_report_type_t report_type, uint8_t *buffer,
                                uint16_t reqlen) {
-    (void)instance;
     (void)report_id;
     if (report_type != HID_REPORT_TYPE_INPUT || buffer == NULL) {
         return 0;
     }
+#ifdef CHILL_VANDU_FUN_TROLL
+    if (instance != 0u) {
+        // The FUN_troll image has a second HID interface for the mouse.
+        // Its report is five zero bytes when the host asks for a GET_REPORT.
+        const uint16_t mouse_len = reqlen < 5u ? reqlen : 5u;
+        memset(buffer, 0, mouse_len);
+        return mouse_len;
+    }
+#else
+    (void)instance;
+#endif
     const uint16_t len =
         reqlen < sizeof(s_last_report) ? reqlen : sizeof(s_last_report);
     memcpy(buffer, s_last_report, len);

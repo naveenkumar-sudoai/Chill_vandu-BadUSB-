@@ -105,13 +105,11 @@ static void all_leds_off(void) {
 
 static void leds_ready(void) {
     set_led(BOARD_LED_RED_GPIO, true);
-    set_led(BOARD_LED_BLUE_GPIO, false);
     set_led(BOARD_LED_GREEN_GPIO, false);
 }
 
 static void leds_active(void) {
     set_led(BOARD_LED_RED_GPIO, false);
-    set_led(BOARD_LED_BLUE_GPIO, false);
     set_led(BOARD_LED_GREEN_GPIO, true);
 }
 
@@ -297,6 +295,7 @@ static void stop_all_actions(void) {
     }
     stop_random_effects();
     s_notepad_pending = false;
+    set_led(BOARD_LED_BLUE_GPIO, false);
 }
 
 static void start_cycle(uint32_t now_ms) {
@@ -361,7 +360,11 @@ static void script_task(uint32_t now_ms) {
         return;
     }
     if (hid_player_task(&s_player, now_ms)) {
+        const bool was_notepad = (s_script == TROLL_SCRIPT_NOTEPAD);
         s_script = TROLL_SCRIPT_NONE;
+        if (was_notepad) {
+            set_led(BOARD_LED_BLUE_GPIO, false);
+        }
     }
 }
 
@@ -431,6 +434,7 @@ int main(void) {
             !s_notepad_pending && s_script != TROLL_SCRIPT_NOTEPAD) {
             s_notepad_pending = true;
             s_notepad_start_ms = now_ms + TROLL_NOTEPAD_DELAY_MS;
+            set_led(BOARD_LED_BLUE_GPIO, true);
         }
 
         if (s_notepad_pending &&

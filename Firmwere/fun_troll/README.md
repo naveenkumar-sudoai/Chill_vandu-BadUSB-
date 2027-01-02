@@ -10,6 +10,7 @@ SD card, production config files, storage, or USB MSC.
 - **GPIO19 / SW4** arms the one-shot Notepad message (10 seconds later).
 - **Red LED**: plugged in, USB mounted, ready.
 - **Green LED**: armed / active.
+- **Blue LED**: GPIO19 Notepad one-shot is pending/running.
 
 ## Behavior
 
