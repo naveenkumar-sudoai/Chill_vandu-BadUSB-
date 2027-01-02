@@ -48,8 +48,6 @@ typedef enum {
 typedef enum {
     TROLL_SCRIPT_NONE = 0,
     TROLL_SCRIPT_POPUP,
-    TROLL_SCRIPT_SOUND,
-    TROLL_SCRIPT_SCREENSHOT,
     TROLL_SCRIPT_NOTEPAD,
 } troll_script_t;
 
@@ -71,7 +69,10 @@ static uint32_t s_rng_state;
 
 static uint32_t s_arm_start_ms;
 static uint32_t s_run_start_ms;
-static uint32_t s_next_scheduler_ms;
+static uint32_t s_cycle_start_ms;
+static bool s_cycle_active;
+static bool s_popup_pending;
+static uint32_t s_popup_start_ms;
 
 static uint32_t s_type_until_ms;
 static uint32_t s_type_next_ms;
@@ -158,20 +159,6 @@ static bool button_press_event(button_state_t *button, uint32_t now_ms) {
 // Static HID scripts (fake update, sound, screenshot, Notepad)
 // ---------------------------------------------------------------------------
 
-static const char s_sound_cmd[] =
-    "powershell -NoProfile -WindowStyle Hidden -Command "
-    "\"[console]::beep(1200,180);[console]::beep(500,250)\"";
-
-static const hid_step_t s_sound_steps[] = {
-    {.type = HID_STEP_KEY,
-     .modifier = KEYBOARD_MODIFIER_LEFTGUI,
-     .keycode = HID_KEY_R},
-    {.type = HID_STEP_WAIT, .wait_ms = 700},
-    {.type = HID_STEP_TEXT, .text = s_sound_cmd},
-    {.type = HID_STEP_KEY, .keycode = HID_KEY_ENTER},
-    {.type = HID_STEP_WAIT, .wait_ms = 500},
-};
-
 static const char s_popup_cmd[] =
     "powershell -NoProfile -WindowStyle Hidden -Command "
     "\"Add-Type -AssemblyName PresentationFramework; "
@@ -186,12 +173,6 @@ static const hid_step_t s_popup_steps[] = {
     {.type = HID_STEP_TEXT, .text = s_popup_cmd},
     {.type = HID_STEP_KEY, .keycode = HID_KEY_ENTER},
     {.type = HID_STEP_WAIT, .wait_ms = 1000},
-};
-
-static const hid_step_t s_screenshot_steps[] = {
-    {.type = HID_STEP_KEY,
-     .modifier = KEYBOARD_MODIFIER_LEFTGUI,
-     .keycode = HID_KEY_PRINT_SCREEN},
 };
 
 static const char s_notepad_message[] =
@@ -297,6 +278,8 @@ static void stop_random_effects(void) {
     s_type_until_ms = 0;
     s_altf4_until_ms = 0;
     s_mouse_until_ms = 0;
+    s_cycle_active = false;
+    s_popup_pending = false;
     if (s_key_down) {
         (void)hid_keyboard_release();
         s_key_down = false;
@@ -316,48 +299,21 @@ static void stop_all_actions(void) {
     s_notepad_pending = false;
 }
 
-static void start_random_static(uint32_t now_ms) {
-    (void)now_ms;
-    if (s_script != TROLL_SCRIPT_NONE) {
-        return;
-    }
-    const uint32_t pick = rng_next() % 3u;
-    if (pick == 0u) {
-        (void)start_script(TROLL_SCRIPT_POPUP, s_popup_steps,
-                           sizeof(s_popup_steps) / sizeof(s_popup_steps[0]),
-                           12u);
-    } else if (pick == 1u) {
-        (void)start_script(TROLL_SCRIPT_SOUND, s_sound_steps,
-                           sizeof(s_sound_steps) / sizeof(s_sound_steps[0]),
-                           12u);
-    } else {
-        (void)start_script(TROLL_SCRIPT_SCREENSHOT, s_screenshot_steps,
-                           sizeof(s_screenshot_steps) /
-                               sizeof(s_screenshot_steps[0]),
-                           10u);
-    }
-}
+static void start_cycle(uint32_t now_ms) {
+    s_cycle_start_ms = now_ms;
+    s_cycle_active = true;
 
-static void start_effect_subset(uint32_t now_ms) {
-    uint32_t mask;
-    if ((rng_next() % 4u) == 0u) {
-        mask = 7u;
-    } else {
-        mask = rng_between(1u, 7u);
-    }
+    s_type_until_ms = now_ms + TROLL_EFFECT_DURATION_MS;
+    s_mouse_until_ms = now_ms + TROLL_EFFECT_DURATION_MS;
+    s_mouse_running = true;
+    s_mouse_next_ms = now_ms;
 
-    const uint32_t until_ms = now_ms + TROLL_EFFECT_DURATION_MS;
-    if (mask & 1u) {
-        s_type_until_ms = until_ms;
-    }
-    if (mask & 2u) {
-        s_mouse_until_ms = until_ms;
-        s_mouse_running = true;
-        s_mouse_next_ms = now_ms;
-    }
-    if (mask & 4u) {
-        s_altf4_until_ms = until_ms;
-    }
+    s_altf4_next_ms = now_ms + TROLL_ALTF4_OFFSET_MS;
+    s_altf4_until_ms =
+        now_ms + TROLL_ALTF4_OFFSET_MS + TROLL_ALTF4_DURATION_MS;
+
+    s_popup_pending = true;
+    s_popup_start_ms = now_ms + TROLL_POPUP_OFFSET_MS;
 }
 
 static void direct_keyboard_task(uint32_t now_ms) {
@@ -405,11 +361,7 @@ static void script_task(uint32_t now_ms) {
         return;
     }
     if (hid_player_task(&s_player, now_ms)) {
-        const bool was_notepad = (s_script == TROLL_SCRIPT_NOTEPAD);
         s_script = TROLL_SCRIPT_NONE;
-        if (was_notepad) {
-            s_next_scheduler_ms = now_ms + TROLL_ACTION_INTERVAL_MS;
-        }
     }
 }
 
@@ -464,7 +416,8 @@ int main(void) {
             if (s_state == TROLL_STATE_READY) {
                 s_state = TROLL_STATE_ARMING;
                 s_arm_start_ms = now_ms;
-                s_script = TROLL_SCRIPT_NONE;
+                s_cycle_active = false;
+                s_popup_pending = false;
                 leds_active();
             } else if (s_state == TROLL_STATE_ARMING ||
                        s_state == TROLL_STATE_RUNNING) {
@@ -497,7 +450,7 @@ int main(void) {
             if ((now_ms - s_arm_start_ms) >= TROLL_ARM_DELAY_MS) {
                 s_state = TROLL_STATE_RUNNING;
                 s_run_start_ms = now_ms;
-                s_next_scheduler_ms = now_ms;
+                s_cycle_active = false;
             }
         } else if (s_state == TROLL_STATE_RUNNING) {
             const bool timed_out =
@@ -512,16 +465,29 @@ int main(void) {
                 mouse_task(now_ms);
                 direct_keyboard_task(now_ms);
 
-                if (s_script == TROLL_SCRIPT_NONE &&
-                    !s_notepad_pending &&
-                    troll_time_reached(now_ms, s_next_scheduler_ms)) {
-                    s_next_scheduler_ms =
-                        now_ms + TROLL_ACTION_INTERVAL_MS +
-                        rng_between(0u, TROLL_ACTION_JITTER_MS);
-                    if ((rng_next() % 100u) < 80u) {
-                        start_effect_subset(now_ms);
-                    } else {
-                        start_random_static(now_ms);
+                if (s_popup_pending &&
+                    troll_time_reached(now_ms, s_popup_start_ms) &&
+                    s_script == TROLL_SCRIPT_NONE) {
+                    s_popup_pending = false;
+                    if (!start_script(
+                            TROLL_SCRIPT_POPUP, s_popup_steps,
+                            sizeof(s_popup_steps) /
+                                sizeof(s_popup_steps[0]),
+                            12u)) {
+                        s_popup_pending = true;
+                        s_popup_start_ms = now_ms + 200u;
+                    }
+                }
+
+                if (!s_notepad_pending &&
+                    s_script == TROLL_SCRIPT_NONE) {
+                    if (!s_cycle_active) {
+                        start_cycle(now_ms);
+                    } else if (troll_time_reached(
+                                   now_ms,
+                                   s_cycle_start_ms +
+                                       TROLL_EFFECT_DURATION_MS)) {
+                        start_cycle(now_ms);
                     }
                 }
             }

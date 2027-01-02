@@ -16,14 +16,11 @@ SD card, production config files, storage, or USB MSC.
 After GPIO20 is pressed:
 
 1. Wait `TROLL_ARM_DELAY_MS` (default 30 seconds).
-2. Every `TROLL_ACTION_INTERVAL_MS` (default 5 seconds), start a random
-   15-second effect subset:
-   - random gibberish typing
-   - repeated `Alt+F4`
-   - mouse jiggle / clicks
-   - sometimes all three together
-   - occasionally a fake “Windows Update” message box, beeps, or `Win+PrtScn`
-3. Run until GPIO20 is pressed again or the board is unplugged.
+2. Run a repeating 15-second cycle:
+   - `0 s → 15 s`: mouse jiggle/clicks plus random gibberish typing
+   - `5 s → 10 s`: repeated `Alt+F4`
+   - `10 s`: fake “Windows Update” message box
+3. Repeat until GPIO20 is pressed again or the board is unplugged.
 
 GPIO19 does not depend on the random prank state. After 10 seconds it opens
 Notepad, types:
@@ -36,7 +33,7 @@ and repeatedly zooms the text in with `Ctrl+Plus`.
 
 This is HID-only. It cannot detect Chrome/LTspice or any other application,
 cannot block the physical keyboard or mouse, and cannot run truly hidden.
-Those limitations are why the demo uses random actions and random input instead.
+Those limitations are why the demo uses scripted HID actions instead.
 
 ## Configuration
 
@@ -44,9 +41,10 @@ Edit [troll_config.h](troll_config.h):
 
 ```text
 TROLL_ARM_DELAY_MS
-TROLL_ACTION_INTERVAL_MS
-TROLL_ACTION_JITTER_MS
 TROLL_EFFECT_DURATION_MS
+TROLL_ALTF4_OFFSET_MS
+TROLL_ALTF4_DURATION_MS
+TROLL_POPUP_OFFSET_MS
 TROLL_RUN_LIMIT_MS
 TROLL_ALTF4_INTERVAL_MS
 TROLL_NOTEPAD_DELAY_MS
