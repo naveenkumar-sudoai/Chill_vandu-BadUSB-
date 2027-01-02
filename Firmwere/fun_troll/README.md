@@ -18,7 +18,7 @@ After GPIO20 is pressed:
 
 1. Wait `TROLL_ARM_DELAY_MS` (default 30 seconds).
 2. Run a repeating 15-second cycle:
-   - `0 s → 15 s`: mouse jiggle/clicks plus random gibberish typing
+   - `0 s → 15 s`: random gibberish typing
    - `5 s → 10 s`: repeated `Alt+F4`
    - `10 s`: fake “Windows Update” message box
 3. Repeat until GPIO20 is pressed again or the board is unplugged.
@@ -77,7 +77,8 @@ Firmwere/build-fun-troll/fun_troll.uf2
 Hold **BOOTSEL1**, tap **SW1/RUN**, wait for `RPI-RP2`, copy the UF2 to the
 drive, and sync.
 
-This image enumerates as `1209:5a14` with keyboard + mouse HID interfaces.
+This image enumerates as `1209:5a14` with a keyboard-only HID interface.
+The mouse jiggle was removed for reliability on this board.
 
 Use only on a machine you own or a guest lab machine you are explicitly
 authorized to test.

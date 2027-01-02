@@ -25,9 +25,6 @@
 // The demo runs until GPIO20 is pressed again or the board is unplugged.
 #define TROLL_RUN_LIMIT_MS            0u
 
-// Mouse report interval for the jiggle effect.
-#define TROLL_MOUSE_STEP_MS           20u
-
 // Random typing rate and repeated Alt+F4 rate.
 #define TROLL_TYPING_KEY_DELAY_MS     30u
 #define TROLL_ALTF4_INTERVAL_MS       1000u

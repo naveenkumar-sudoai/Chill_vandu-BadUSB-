@@ -15,12 +15,6 @@ static uint8_t const s_ascii_to_keycode[128][2] = {HID_ASCII_TO_KEYCODE};
 static uint8_t s_last_report[8];
 static uint8_t s_led_state;
 
-#ifdef CHILL_VANDU_FUN_TROLL
-#define CHILL_HID_KEYBOARD_REPORT_ID 1u
-#else
-#define CHILL_HID_KEYBOARD_REPORT_ID 0u
-#endif
-
 void hid_keyboard_init(void) {
     memset(s_last_report, 0, sizeof(s_last_report));
     s_led_state = 0;
@@ -38,8 +32,7 @@ bool hid_keyboard_send(uint8_t modifier, uint8_t keycode) {
     if (!tud_hid_ready()) {
         return false;
     }
-    if (!tud_hid_keyboard_report(CHILL_HID_KEYBOARD_REPORT_ID, modifier,
-                                 &report[2])) {
+    if (!tud_hid_keyboard_report(0, modifier, &report[2])) {
         return false;
     }
     memcpy(s_last_report, report, sizeof(s_last_report));
@@ -51,7 +44,7 @@ bool hid_keyboard_release(void) {
         return false;
     }
     const uint8_t zero[6] = {0};
-    if (!tud_hid_keyboard_report(CHILL_HID_KEYBOARD_REPORT_ID, 0, zero)) {
+    if (!tud_hid_keyboard_report(0, 0, zero)) {
         return false;
     }
     memset(s_last_report, 0, sizeof(s_last_report));
@@ -94,18 +87,8 @@ uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id,
     if (report_type != HID_REPORT_TYPE_INPUT || buffer == NULL) {
         return 0;
     }
-#ifdef CHILL_VANDU_FUN_TROLL
-    if (instance != 0u || report_id == 2u) {
-        // FUN_troll uses one composite HID interface: keyboard report ID 1
-        // and mouse report ID 2.  Return a zero 5-byte mouse report if asked.
-        const uint16_t mouse_len = reqlen < 5u ? reqlen : 5u;
-        memset(buffer, 0, mouse_len);
-        return mouse_len;
-    }
-#else
     (void)instance;
     (void)report_id;
-#endif
     const uint16_t len =
         reqlen < sizeof(s_last_report) ? reqlen : sizeof(s_last_report);
     memcpy(buffer, s_last_report, len);

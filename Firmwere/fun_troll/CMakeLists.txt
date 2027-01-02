@@ -36,7 +36,6 @@ target_include_directories(fun_troll PRIVATE
 target_compile_definitions(fun_troll PRIVATE
     CFG_TUSB_OS=OPT_OS_PICO
     PICO_RP2040_USB_DEVICE_ENUMERATION_FIX=0
-    CHILL_VANDU_FUN_TROLL=1
 )
 
 target_link_libraries(fun_troll PRIVATE

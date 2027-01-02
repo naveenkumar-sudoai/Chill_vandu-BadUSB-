@@ -11,14 +11,14 @@
  * GPIO20 / SW2 arms/stops the random prank.  Red = ready, green = active.
  * GPIO19 / SW4 schedules the one-shot Notepad message 10 seconds later.
  *
- * The random prank continuously schedules overlapping 15-second effects:
- *   - gibberish typing
- *   - repeated Alt+F4
- *   - mouse jiggle/clicks
- * Sometimes all three start together.  It also occasionally shows the fake
- * Windows Update message, plays beeps, or sends Win+PrtScn.
+ * The prank repeats a 15-second cycle:
+ *   - 0-15 s: gibberish typing
+ *   - 5-10 s: repeated Alt+F4
+ *   - 10 s: fake Windows Update message
  *
- * It cannot block the human's keyboard/mouse or detect which app is open.
+ * This image is keyboard-only.  The mouse HID interface was removed for
+ * reliability; it cannot block the human's keyboard/mouse or detect which
+ * application is open.
  *
  * The main production firmware is untouched.
  */
@@ -78,10 +78,6 @@ static uint32_t s_type_until_ms;
 static uint32_t s_type_next_ms;
 static uint32_t s_altf4_until_ms;
 static uint32_t s_altf4_next_ms;
-static uint32_t s_mouse_until_ms;
-static uint32_t s_mouse_next_ms;
-static bool s_mouse_running;
-static bool s_mouse_click_pending;
 
 static bool s_key_down;
 static uint32_t s_key_release_ms;
@@ -209,50 +205,6 @@ static void build_notepad_steps(void) {
 }
 
 // ---------------------------------------------------------------------------
-// HID mouse
-// ---------------------------------------------------------------------------
-
-static bool mouse_send(const hid_mouse_report_t *report) {
-    if (!tud_hid_ready()) {
-        return false;
-    }
-    return tud_hid_report(2u, report, sizeof(*report));
-}
-
-static void mouse_stop(void) {
-    const hid_mouse_report_t zero = {0};
-    (void)mouse_send(&zero);
-}
-
-static void mouse_task(uint32_t now_ms) {
-    if (!s_mouse_running) {
-        return;
-    }
-    if (!troll_time_reached(now_ms, s_mouse_until_ms)) {
-        mouse_stop();
-        s_mouse_running = false;
-        s_mouse_until_ms = 0;
-        return;
-    }
-    if (!troll_time_reached(now_ms, s_mouse_next_ms)) {
-        return;
-    }
-    s_mouse_next_ms = now_ms + TROLL_MOUSE_STEP_MS;
-
-    hid_mouse_report_t report = {0};
-    report.x = (int8_t)((int32_t)rng_between(0u, 60u) - 30);
-    report.y = (int8_t)((int32_t)rng_between(0u, 60u) - 30);
-
-    if (s_mouse_click_pending) {
-        report.buttons = 1u;
-        s_mouse_click_pending = false;
-    } else if ((rng_next() % 20u) == 0u) {
-        s_mouse_click_pending = true;
-    }
-    (void)mouse_send(&report);
-}
-
-// ---------------------------------------------------------------------------
 // Script and direct-effect control
 // ---------------------------------------------------------------------------
 
@@ -275,16 +227,11 @@ static bool start_script(troll_script_t kind, const hid_step_t *steps,
 static void stop_random_effects(void) {
     s_type_until_ms = 0;
     s_altf4_until_ms = 0;
-    s_mouse_until_ms = 0;
     s_cycle_active = false;
     s_popup_pending = false;
     if (s_key_down) {
         (void)hid_keyboard_release();
         s_key_down = false;
-    }
-    if (s_mouse_running) {
-        mouse_stop();
-        s_mouse_running = false;
     }
 }
 
@@ -303,9 +250,6 @@ static void start_cycle(uint32_t now_ms) {
     s_cycle_active = true;
 
     s_type_until_ms = now_ms + TROLL_EFFECT_DURATION_MS;
-    s_mouse_until_ms = now_ms + TROLL_EFFECT_DURATION_MS;
-    s_mouse_running = true;
-    s_mouse_next_ms = now_ms;
 
     s_altf4_next_ms = now_ms + TROLL_ALTF4_OFFSET_MS;
     s_altf4_until_ms =
@@ -466,7 +410,6 @@ int main(void) {
                 leds_ready();
             } else {
                 script_task(now_ms);
-                mouse_task(now_ms);
                 direct_keyboard_task(now_ms);
 
                 if (s_popup_pending &&
