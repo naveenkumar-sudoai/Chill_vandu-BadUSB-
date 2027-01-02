@@ -213,10 +213,10 @@ static void build_notepad_steps(void) {
 // ---------------------------------------------------------------------------
 
 static bool mouse_send(const hid_mouse_report_t *report) {
-    if (!tud_hid_n_ready(1u)) {
+    if (!tud_hid_ready()) {
         return false;
     }
-    return tud_hid_n_report(1u, 0, report, sizeof(*report));
+    return tud_hid_report(2u, report, sizeof(*report));
 }
 
 static void mouse_stop(void) {
