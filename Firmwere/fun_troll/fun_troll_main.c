@@ -343,7 +343,10 @@ int main(void) {
         tud_task();
         now_ms = to_ms_since_boot(get_absolute_time());
 
-        const bool usb_ready = tud_mounted() && tud_hid_ready();
+        // tud_hid_ready() is an endpoint-busy check, not a USB connection
+        // check.  It goes false briefly while a report is in flight; using it
+        // here would reset the armed state on the first keystroke.
+        const bool usb_ready = tud_mounted();
         if (!usb_ready) {
             if (s_state != TROLL_STATE_WAIT_USB) {
                 stop_all_actions();
