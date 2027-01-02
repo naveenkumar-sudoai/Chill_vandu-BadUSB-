@@ -18,19 +18,21 @@ After GPIO20 is pressed:
 
 1. Wait `TROLL_ARM_DELAY_MS` (default 30 seconds).
 2. Run a repeating 15-second cycle:
-   - `0 s → 15 s`: random gibberish typing
+   - `0 s → 15 s`: random gibberish typing + mouse jiggle/clicks
    - `5 s → 10 s`: repeated `Alt+F4`
    - `10 s`: fake “Windows Update” message box
 3. Repeat until GPIO20 is pressed again or the board is unplugged.
 
-GPIO19 does not depend on the random prank state. After 10 seconds it opens
-Notepad, types:
+GPIO19 does not depend on the random prank state. Pressing it immediately
+pauses the random prank, waits 10 seconds, then opens Notepad and types:
 
 ```text
 hey kid how are u doing look behind you kiddo
 ```
 
 and repeatedly zooms the text in with `Ctrl+Plus`.
+
+After the Notepad script finishes, the random prank resumes automatically.
 
 This is HID-only. It cannot detect Chrome/LTspice or any other application,
 cannot block the physical keyboard or mouse, and cannot run truly hidden.
@@ -48,6 +50,7 @@ TROLL_ALTF4_DURATION_MS
 TROLL_POPUP_OFFSET_MS
 TROLL_RUN_LIMIT_MS
 TROLL_ALTF4_INTERVAL_MS
+TROLL_MOUSE_STEP_MS
 TROLL_NOTEPAD_DELAY_MS
 TROLL_NOTEPAD_ZOOM_STEPS
 ```
@@ -77,8 +80,8 @@ Firmwere/build-fun-troll/fun_troll.uf2
 Hold **BOOTSEL1**, tap **SW1/RUN**, wait for `RPI-RP2`, copy the UF2 to the
 drive, and sync.
 
-This image enumerates as `1209:5a14` with a keyboard-only HID interface.
-The mouse jiggle was removed for reliability on this board.
+This image enumerates as `1209:5a14` with a single composite HID interface:
+keyboard report ID 1 and mouse report ID 2.
 
 Use only on a machine you own or a guest lab machine you are explicitly
 authorized to test.

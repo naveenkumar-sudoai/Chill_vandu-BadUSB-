@@ -29,6 +29,9 @@
 #define TROLL_TYPING_KEY_DELAY_MS     30u
 #define TROLL_ALTF4_INTERVAL_MS       1000u
 
+// Mouse jiggle report interval.
+#define TROLL_MOUSE_STEP_MS           20u
+
 // GPIO19 one-shot Notepad sequence.
 #define TROLL_NOTEPAD_DELAY_MS        10000u
 #define TROLL_NOTEPAD_KEY_DELAY_MS    45u
